@@ -1,0 +1,54 @@
+column,spark_type,nulls,empty_strings,distinct,missing_pct,top_values,min,max,mean,std,p1,p25,p50,p75,p99
+Type,string,0,0,4,0.0,DEBIT=69295; TRANSFER=49883; PAYMENT=41725; CASH=19616,,,,,,,,,
+Days for shipping (real),int,0,0,7,0.0,2=56618; 3=28765; 6=28723; 4=28513; 5=28163,0.0,6.0,3.4976539865609713,1.6237218283741646,0.0,2.0,3.0,5.0,6.0
+Days for shipment (scheduled),int,0,0,4,0.0,4=107752; 2=35216; 1=27814; 0=9737,0.0,4.0,2.931846509231715,1.37444928000798,0.0,2.0,4.0,4.0,4.0
+Benefit per order,double,0,0,21998,0.0,,-4274.97998,911.7999878,21.974988638594024,104.4335257469865,-415.730011,6.960000038,31.5,64.73999786,182.2700043
+Sales per customer,double,0,0,2927,0.0,,7.489999771,1939.98999,183.1076085077685,120.04367002812562,22.47999954,104.3799973,163.9900055,247.3999939,456.8699951
+Delivery Status,string,0,0,4,0.0,Late delivery=98977; Advance shipping=41592; Shipping on time=32196; Shipping canceled=7754,,,,,,,,,
+Late_delivery_risk,int,0,0,2,0.0,1=98977; 0=81542,0.0,1.0,0.5482913155955883,0.497663863288093,0.0,0.0,1.0,1.0,1.0
+Category Id,int,0,0,51,0.0,,2.0,76.0,31.85145053983237,15.640063883389166,7.0,18.0,29.0,45.0,74.0
+Category Name,string,0,0,50,0.0,Cleats=24551; Men's Footwear=22246; Women's Apparel=21035; Indoor/Outdoor Games=19298; Fishing=17325,,,,,,,,,
+Customer City,string,0,0,563,0.0,Caguas=66770; Chicago=3885; Los Angeles=3417; Brooklyn=3412; New York=1816,,,,,,,,,
+Customer Country,string,0,0,2,0.0,EE. UU.=111146; Puerto Rico=69373,,,,,,,,,
+Customer Email,string,0,0,1,0.0,XXXXXXXXX=180519,,,,,,,,,
+Customer Fname,string,0,0,782,0.0,Mary=65150; James=1835; Robert=1759; Michael=1680; David=1625,,,,,,,,,
+Customer Id,int,0,0,20652,0.0,,1.0,20757.0,6691.37949467923,4162.91810572827,140.0,3250.0,6448.0,9770.0,18774.0
+Customer Lname,string,8,0,1109,0.004,Smith=64104; Johnson=989; Brown=909; Williams=869; Jones=859,,,,,,,,,
+Customer Password,string,0,0,1,0.0,XXXXXXXXX=180519,,,,,,,,,
+Customer Segment,string,0,0,3,0.0,Consumer=93504; Corporate=54789; Home Office=32226,,,,,,,,,
+Customer State,string,0,0,46,0.0,PR=69373; CA=29223; NY=11327; TX=9103; IL=7631,,,,,,,,,
+Customer Street,string,0,0,7458,0.0,9126 Wishing Expressway=122; 4388 Burning Goose Ridge=117; 4720 Noble Hills Wynd=116; 2878 Hazy Wagon  Thicket=113; 398 Emerald Grove=109,,,,,,,,,
+Customer Zipcode,int,3,0,995,0.002,,603.0,99205.0,35921.12691395776,37542.4611222925,725.0,725.0,19149.0,78130.0,97229.0
+Department Id,int,0,0,11,0.0,7=66861; 4=48998; 5=33220; 3=14525; 6=9686,2.0,12.0,5.443460245181948,1.6292460350717806,2.0,4.0,5.0,7.0,10.0
+Department Name,string,0,0,11,0.0,Fan Shop=66861; Apparel=48998; Golf=33220; Footwear=14525; Outdoors=9686,,,,,,,,,
+Latitude,double,0,0,11250,0.0,,-33.93755341,48.78193283,29.719954662073977,9.813646326922887,18.20108032,18.26524544,33.13601303,39.271492,45.0891571
+Longitude,double,0,0,4487,0.0,,-158.0259857,115.2630768,-84.91567468784162,21.43324120028376,-123.0367508,-98.46929169,-76.86724854,-66.37058258,-66.02749634
+Market,string,0,0,5,0.0,LATAM=51594; Europe=50252; Pacific Asia=41260; USCA=25799; Africa=11614,,,,,,,,,
+Order City,string,0,0,3597,0.0,Santo Domingo=2211; New York City=2202; Los Angeles=1845; Tegucigalpa=1783; Managua=1682,,,,,,,,,
+Order Country,string,0,0,164,0.0,Estados Unidos=24840; Francia=13222; México=13172; Alemania=9564; Australia=8497,,,,,,,,,
+Order Customer Id,int,0,0,20652,0.0,,1.0,20757.0,6691.37949467923,4162.91810572827,140.0,3250.0,6448.0,9770.0,18774.0
+order date (DateOrders),string,0,0,65752,0.0,1/27/2016 12:14=5; 1/27/2015 5:13=5; 10/2/2016 15:55=5; 12/25/2016 8:26=5; 6/8/2015 2:13=5,,,,,,,,,
+Order Id,int,0,0,65752,0.0,,1.0,77204.0,36221.8949030296,21045.379568859447,716.0,18028.0,36108.0,54088.0,75221.0
+Order Item Cardprod Id,int,0,0,118,0.0,,19.0,1363.0,692.5097635151978,336.44680733021903,134.0,403.0,627.0,1004.0,1361.0
+Order Item Discount,double,0,0,1017,0.0,,0.0,500.0,20.66474112194617,21.800900954295905,0.0,5.400000095,14.0,29.98999977,89.98999786
+Order Item Discount Rate,double,0,0,18,0.0,0.129999995=10029; 0.159999996=10029; 0.200000003=10029; 0.119999997=10029; 0.050000001=10029,0.0,0.25,0.10166819055202161,0.0704152153254764,0.0,0.039999999,0.090000004,0.159999996,0.25
+Order Item Id,int,0,0,180519,0.0,,1.0,180519.0,90260.0,52111.49095928844,1762.0,45053.0,90177.0,135243.0,178536.0
+Order Item Product Price,double,0,0,75,0.0,,9.989999771,1999.98999,141.2325499286874,139.73249200374264,15.98999977,50.0,59.99000168,199.9900055,452.0400085
+Order Item Profit Ratio,double,0,0,162,0.0,,-2.75,0.5,0.12064663549026244,0.46679560460749364,-1.75,0.079999998,0.270000011,0.360000014,0.5
+Order Item Quantity,int,0,0,5,0.0,1=99134; 5=20385; 3=20350; 4=20335; 2=20315,1.0,5.0,2.127637533999191,1.4534514814226418,1.0,1.0,1.0,3.0,5.0
+Sales,double,0,0,193,0.0,,9.989999771,1999.98999,203.77209608615996,132.2730774997034,24.98999977,119.9800034,199.9199982,299.9500122,499.9500122
+Order Item Total,double,0,0,2927,0.0,,7.489999771,1939.98999,183.1076085077685,120.04367002812562,22.47999954,104.3799973,163.9900055,247.3999939,456.8699951
+Order Profit Per Order,double,0,0,21998,0.0,,-4274.97998,911.7999878,21.974988638594024,104.4335257469865,-415.730011,6.960000038,31.5,64.73999786,182.2700043
+Order Region,string,0,0,23,0.0,Central America=28341; Western Europe=27109; South America=14935; Oceania=10148; Northern Europe=9792,,,,,,,,,
+Order State,string,0,0,1089,0.0,Inglaterra=6722; California=4966; Isla de Francia=4580; Renania del Norte-Westfalia=3303; San Salvador=3055,,,,,,,,,
+Order Status,string,0,0,9,0.0,COMPLETE=59491; PENDING_PAYMENT=39832; PROCESSING=21902; PENDING=20227; CLOSED=19616,,,,,,,,,
+Order Zipcode,int,155679,0,609,86.24,,1040.0,99301.0,55426.13232689211,31919.279100725304,2149.0,23464.0,58103.0,90004.0,98115.0
+Product Card Id,int,0,0,118,0.0,,19.0,1363.0,692.5097635151978,336.44680733021903,134.0,403.0,627.0,1004.0,1361.0
+Product Category Id,int,0,0,51,0.0,,2.0,76.0,31.85145053983237,15.640063883389166,7.0,18.0,29.0,45.0,74.0
+Product Description,string,180519,0,0,100.0,None=180519,,,,,,,,,
+Product Image,string,0,0,118,0.0,http://images.acmesports.sports/Perfect+Fitness+Perfect+Rip+Deck=24515; http://images.acmesports.sports/Nike+Men%27s+CJ+Elite+2+TD+Football+Cleat=22246; http://images.acmesports.sports/Nike+Men%27s+Dri-FIT+Victory+Golf+Polo=21035; http://images.acmesports.sports/O%27Brien+Men%27s+Neoprene+Life+Vest=19298; http://images.acmesports.sports/Field+%26+Stream+Sportsman+16+Gun+Fire+Safe=17325,,,,,,,,,
+Product Name,string,0,0,118,0.0,Perfect Fitness Perfect Rip Deck=24515; Nike Men's CJ Elite 2 TD Football Cleat=22246; Nike Men's Dri-FIT Victory Golf Polo=21035; O'Brien Men's Neoprene Life Vest=19298; Field & Stream Sportsman 16 Gun Fire Safe=17325,,,,,,,,,
+Product Price,double,0,0,75,0.0,,9.989999771,1999.98999,141.2325499286874,139.73249200374264,15.98999977,50.0,59.99000168,199.9900055,452.0400085
+Product Status,int,0,0,1,0.0,0=180519,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+shipping date (DateOrders),string,0,0,63701,0.0,10/30/2016 3:16=10; 2/1/2015 2:35=10; 2/26/2017 23:36=10; 3/31/2017 19:52=10; 9/1/2017 0:44=10,,,,,,,,,
+Shipping Mode,string,0,0,4,0.0,Standard Class=107752; Second Class=35216; First Class=27814; Same Day=9737,,,,,,,,,

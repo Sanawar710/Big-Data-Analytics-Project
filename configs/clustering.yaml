@@ -1,0 +1,26 @@
+# Member 3 - customer segmentation on RFM-style features.
+
+# false = all customers (segmentation is descriptive); true = only orders before the regime break.
+pre_break_only: false
+
+features:
+  - log_recency_days
+  - log_frequency
+  - log_monetary
+  - avg_order_value
+  - avg_items_per_order
+  - avg_discount_rate
+  - tenure_days
+# Adds share_<department> columns (share of the customer's spend per department).
+use_department_shares: true
+
+algorithms: [kmeans, bisecting_kmeans, gaussian_mixture]
+k_range: [2, 10]
+max_iter: 50
+
+# Final KMeans k: null = best silhouette among k >= selection_k_min.
+final_k: null
+selection_k_min: 3
+
+pca_components: 2
+plot_sample_size: 5000

@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Project-specific (DataCo PySpark project)
+# ---------------------------------------------------------------------------
+# Raw Kaggle CSVs (~190 MB) and generated Parquet are never committed.
+data/
+# Spark / Hadoop / Ivy local artifacts
+spark-warehouse/
+metastore_db/
+derby.log
+.ivy2/
+checkpoints/
+*.crc
+# Large or regenerable result artifacts. Small CSV/JSON tables and PNG figures
+# under results/ ARE committed so they can go straight into slides.
+results/**/models/
+results/**/*.parquet
+results/benchmarks/synthetic/
+logs/

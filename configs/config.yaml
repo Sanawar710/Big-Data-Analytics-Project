@@ -1,0 +1,74 @@
+# Shared configuration for the DataCo PySpark project.
+# All paths are relative to the repository root (resolved in src/common/config.py).
+# Each subproblem has its own file next to this one (classification.yaml, anomaly.yaml, ...).
+
+project:
+  name: dataco-supply-chain
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  raw_main_csv: data/raw/DataCoSupplyChainDataset.csv
+  raw_description_csv: data/raw/DescriptionDataCoSupplyChain.csv
+  raw_access_logs_csv: data/raw/tokenized_access_logs.csv
+  processed_dir: data/processed
+  # Written by scripts/run_ingestion.py; read by every downstream job.
+  order_items: data/processed/order_items        # fact table, partitioned by order_year/order_month
+  dim_product: data/processed/dim_product        # 118-row product dimension (broadcast-joined)
+  synthetic_dir: data/processed/synthetic        # benchmark only; SYNTHETIC, never used for reported accuracy
+  results_dir: results
+  figures_dir: results/figures
+  profile_dir: results/profile
+
+raw:
+  # Verified byte-level in Phase 1: the main CSV is Windows-1252, not UTF-8 and
+  # not strictly latin-1 (bytes 0x8A/0x8E/0x92 = Š/Ž/’ only exist in cp1252).
+  main_encoding: windows-1252
+  # Description and access-log files are pure ASCII.
+  aux_encoding: UTF-8
+  # Format of "order date (DateOrders)" / "shipping date (DateOrders)", e.g. 1/31/2018 22:56
+  datetime_format: "M/d/yyyy H:mm"
+
+time:
+  # From 2017-10-01 the generator switches regime (1 item/order, 8-20 products, ~all new
+  # customers). See docs/DATA_PROFILE.md section 3.
+  regime_break: "2017-10-01"
+
+splits:
+  # Primary, time-based split on order_date (all items of an order share one date):
+  #   train: order_date <  train_end
+  #   val:   train_end <= order_date < val_end
+  #   test:  order_date >= val_end
+  train_end: "2017-01-01"
+  val_end: "2017-07-01"
+  # Secondary split: random, stratified by label, whole orders kept together.
+  random_fractions: [0.70, 0.15, 0.15]
+
+spark:
+  app_name: dataco-supply-chain
+  # local[*] = all laptop cores. Overridden per run by the scalability benchmark.
+  master: "local[*]"
+  driver_memory: 6g
+  # Default 200 is far too many for ~180k rows on one machine; 16 = 2x the 8 threads.
+  shuffle_partitions: 16
+  # Windows only: folder that contains bin\winutils.exe and bin\hadoop.dll (Hadoop 3.4.x
+  # build). Without them Spark cannot WRITE Parquet on Windows. The HADOOP_HOME environment
+  # variable, if set, takes precedence. Ignored on Linux/macOS.
+  hadoop_home: "C:/hadoop"
+  # LightGBM on Spark. SynapseML Spark-4.1 build (Scala 2.13). Downloaded by Ivy on the
+  # first session that needs it; only loaded when get_spark(..., with_synapseml=True).
+  synapseml_package: "com.microsoft.azure:synapseml_2.13:1.1.3-spark4.1"
+  synapseml_repository: "https://mmlspark.blob.core.windows.net/maven"
+  # Extra Spark conf applied verbatim.
+  extra_conf:
+    spark.ui.showConsoleProgress: "false"
+    spark.sql.session.timeZone: "UTC"
+    spark.sql.adaptive.enabled: "true"
+    spark.sql.execution.arrow.pyspark.enabled: "true"
+    # Spark 4 only accepts utf-8/iso-8859-1/us-ascii/utf-16/utf-32 for CSV unless
+    # this is on; needed to read the raw file as windows-1252 (verified Phase 1).
+    spark.sql.legacy.javaCharsets: "true"
+    # The raw timestamps carry no time zone. With the default TIMESTAMP_LTZ type,
+    # PySpark's collect() shifts them into the laptop's zone (PKT = UTC+5, so
+    # 00:00 showed as 05:00). NTZ keeps them exactly as written in the CSV.
+    spark.sql.timestampType: "TIMESTAMP_NTZ"

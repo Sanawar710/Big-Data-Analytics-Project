@@ -1,0 +1,23 @@
+# Member 4 - weekly demand forecasting (one week ahead), before the 2017-10-01 regime break.
+
+group_col: department_name
+# Keep series that sell in at least this share of weeks (others switch on/off with the catalogue).
+min_week_coverage: 0.95
+drop_edge_weeks: true
+
+lags: [1, 2, 3, 4, 52]
+rolling_windows: [4, 12]
+
+# Test = weeks from test_start until the regime break. Validation = last N training weeks.
+test_start: "2017-04-01"
+validation_weeks: 13
+
+models: [gbt, random_forest, glr]
+grids:
+  gbt: {maxDepth: [2, 3], maxIter: [50, 100]}
+  random_forest: {maxDepth: [4, 6]}
+  glr: {regParam: [0.0, 0.1, 1.0]}
+fixed_params:
+  gbt: {stepSize: 0.05}
+  random_forest: {numTrees: 200}
+  glr: {family: gaussian, link: identity, maxIter: 50}

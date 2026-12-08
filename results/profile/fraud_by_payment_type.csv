@@ -1,0 +1,5 @@
+Type,rows,fraud_rows,fraud_rate
+CASH,19616,0,0.0
+DEBIT,69295,0,0.0
+PAYMENT,41725,0,0.0
+TRANSFER,49883,4062,0.0814

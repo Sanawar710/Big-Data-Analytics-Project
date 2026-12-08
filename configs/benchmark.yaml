@@ -1,0 +1,16 @@
+# Member 4 - scalability benchmark on SYNTHETIC replicated data (never used for reported accuracy).
+# Disk: ~10-15 MB per 1x in Parquet; 10x + 50x ~ 0.7-1 GB (checked against free disk before writing).
+
+noise: 0.01   # +/- 1% jitter on monetary columns of replicated copies
+
+experiments:
+  data_scaling: {scales: [1, 10, 50], master: "local[*]", shuffle_partitions: 16}
+  core_scaling: {scale: 10, cores: [1, 2, 4, 8], shuffle_partitions: 16}
+  shuffle_partitions: {scale: 10, master: "local[*]", partitions: [8, 16, 64, 200]}
+
+# Models timed in every run (small settings: this measures the platform, not accuracy).
+models:
+  logistic_regression: {maxIter: 20, regParam: 0.01}
+  gbt: {maxIter: 10, maxDepth: 5}
+
+cleanup_synthetic: true

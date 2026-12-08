@@ -1,0 +1,63 @@
+# Member 2 - suspected-fraud detection (one row per order).
+
+label_status: SUSPECTED_FRAUD
+
+# all_orders: payment_type is a feature. transfer_only: only TRANSFER orders (the only type
+# ever flagged) -> tests whether anything beyond payment type carries signal.
+populations: [all_orders, transfer_only]
+
+features:
+  categorical: [payment_type, shipping_mode, customer_segment, market, order_region, order_country, customer_state]
+  numeric:
+    - scheduled_shipping_days
+    - n_items
+    - total_quantity
+    - n_distinct_products
+    - n_distinct_departments
+    - order_sales
+    - order_discount
+    - avg_discount_rate
+    - max_product_price
+    - store_latitude
+    - store_longitude
+    - order_month_of_year
+    - order_day_of_week
+    - order_hour
+    - customer_prior_orders
+    - days_since_prev_order
+
+split_fractions: [0.70, 0.15, 0.15]
+
+models: [logistic_regression, random_forest, gbt]
+# class_weight: balanced weights via weightCol. undersample: keep all frauds + ratio x non-frauds.
+strategies: [class_weight, undersample]
+undersample_neg_to_pos_ratio: 3
+
+# Tuned on validation PR-AUC.
+grids:
+  logistic_regression: {regParam: [0.0, 0.01]}
+  random_forest: {maxDepth: [6, 10]}
+  gbt: {maxDepth: [3, 5]}
+fixed_params:
+  logistic_regression: {maxIter: 100}
+  random_forest: {numTrees: 100}
+  gbt: {maxIter: 60, stepSize: 0.1}
+
+# Lower-dimensional feature set for distance / isolation methods (no high-cardinality one-hots).
+unsupervised_features:
+  categorical: [payment_type, shipping_mode, customer_segment, market]
+  numeric:
+    - n_items
+    - total_quantity
+    - order_sales
+    - order_discount
+    - avg_discount_rate
+    - max_product_price
+    - order_hour
+    - customer_prior_orders
+    - days_since_prev_order
+
+unsupervised:
+  kmeans_distance: {enabled: true, k: 8}
+  # Needs the SynapseML jar (downloaded on first use). Skipped with a recorded reason if unavailable.
+  isolation_forest: {enabled: true, numEstimators: 100, maxSamples: 256, contamination: 0.0226}

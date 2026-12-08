@@ -1,0 +1,68 @@
+# Member 1 - late-delivery classification (target: Late_delivery_risk).
+# Every feature listed here is checked by src/common/leakage.py before training.
+
+features:
+  # Only information available when the order is placed (docs/DATA_PROFILE.md section 5).
+  # High-cardinality columns (order_city 3,597 / order_state 1,089 / customer_city 563) are left
+  # out to keep the one-hot matrix and tree maxBins small; order_country / customer_state cover geography.
+  categorical:
+    - shipping_mode
+    - payment_type
+    - customer_segment
+    - market
+    - order_region
+    - order_country
+    - customer_state
+    - department_name
+    - category_name
+  numeric:
+    - scheduled_shipping_days
+    - product_price
+    - order_item_quantity
+    - order_item_discount
+    - order_item_discount_rate
+    - sales
+    - order_item_total
+    - store_latitude
+    - store_longitude
+    - order_n_items
+    - order_total_value
+    - order_n_distinct_categories
+    - order_month_of_year
+    - order_day_of_week
+    - order_hour
+
+models: [logistic_regression, random_forest, gbt, lightgbm]
+
+# Model selection metric on the validation months: areaUnderROC or areaUnderPR.
+tuning_metric: areaUnderROC
+
+# Small, laptop-sized grids (fit on train, scored on validation).
+grids:
+  logistic_regression: {regParam: [0.0, 0.01, 0.1], elasticNetParam: [0.0, 0.5]}
+  random_forest: {numTrees: [50, 150], maxDepth: [5, 10]}
+  gbt: {maxIter: [50, 100], maxDepth: [3, 5]}
+  lightgbm: {numLeaves: [15, 31], learningRate: [0.05, 0.1]}
+
+# Fixed parameters (maxBins for RF/GBT is computed from the data: >= largest category count).
+fixed_params:
+  logistic_regression: {maxIter: 100}
+  random_forest: {}
+  gbt: {stepSize: 0.1}
+  lightgbm: {numIterations: 200, objective: binary, verbosity: -1}
+
+# Passed straight to SynapseML LightGBMClassifier. Leave empty unless debugging, e.g.
+#   {dataTransferMode: bulk, useBarrierExecutionMode: false}
+lightgbm_extra_params: {}
+
+# Diagnostic runs (clearly labelled, never part of the model comparison).
+run_leaky: true
+leaky_run_columns:
+  categorical: [delivery_status, order_status]
+  numeric: [real_shipping_days]
+run_profit_ablation: true
+ablation_profit_columns: [order_item_profit_ratio, order_profit]
+
+run_random_split: true
+# Writes fitted PipelineModels to results/classification/models/ (git-ignored).
+save_models: false

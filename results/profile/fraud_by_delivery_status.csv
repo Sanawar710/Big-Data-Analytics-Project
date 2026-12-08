@@ -1,0 +1,5 @@
+Delivery Status,rows,fraud_rows,fraud_rate
+Advance shipping,41592,0,0.0
+Late delivery,98977,0,0.0
+Shipping canceled,7754,4062,0.5239
+Shipping on time,32196,0,0.0

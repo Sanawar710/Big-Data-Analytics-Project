@@ -1,0 +1,14 @@
+# Python 3.13 (python.org build), Java 17 (JDK 17.0.12 detected).
+#
+# PySpark is pinned to 4.1.x on purpose: SynapseML (LightGBM on Spark) only
+# publishes Spark 4 builds for 4.0 and 4.1 (Scala 2.13). Newer PySpark
+# (4.2 / 4.3) has no matching SynapseML jar. The SynapseML jar itself is not a
+# pip package here; Spark downloads it from Maven at session start (see
+# configs/config.yaml -> spark.packages).
+pyspark==4.1.4
+pyyaml>=6.0
+pandas>=2.2          # only for tiny result tables / plots (toPandas on aggregates)
+pyarrow>=15          # Arrow-accelerated toPandas
+numpy>=1.26
+matplotlib>=3.8
+pytest>=8

@@ -1,0 +1,7 @@
+Department Name,weeks,mean_weekly_qty,cv,lag1_autocorr
+Fan Shop,144,732.7,0.072,0.022
+Golf,144,688.8,0.083,0.109
+Apparel,144,665.5,0.075,-0.119
+Footwear,144,300.9,0.114,0.103
+Outdoors,144,177.6,0.223,0.586
+Fitness,144,40.7,0.346,0.168

@@ -1,0 +1,14 @@
+col_a,col_b,pearson_r,exact_equal_frac
+Benefit per order,Order Profit Per Order,1.0,1.0
+Sales per customer,Sales,0.989744,0.055551
+Sales per customer,Order Item Total,1.0,1.0
+Category Id,Order Item Cardprod Id,0.991092,0.0
+Category Id,Product Card Id,0.991092,0.0
+Category Id,Product Category Id,1.0,1.0
+Customer Id,Order Customer Id,1.0,1.0
+Order Id,Order Item Id,0.999623,1.1e-05
+Order Item Cardprod Id,Product Card Id,1.0,1.0
+Order Item Cardprod Id,Product Category Id,0.991092,0.0
+Order Item Product Price,Product Price,1.0,1.0
+Sales,Order Item Total,0.989744,0.055551
+Product Card Id,Product Category Id,0.991092,0.0

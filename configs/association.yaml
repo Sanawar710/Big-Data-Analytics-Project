@@ -1,0 +1,10 @@
+# Member 3 - market basket analysis (FPGrowth over order baskets).
+
+# Orders after 2017-10-01 contain a single item each; exclude them by default.
+pre_break_only: true
+
+levels:
+  product: {item_col: product_name, min_support: 0.01, min_confidence: 0.1}
+  category: {item_col: category_name, min_support: 0.01, min_confidence: 0.1}
+
+top_n_rules: 50

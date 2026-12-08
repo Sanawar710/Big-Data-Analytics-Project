@@ -1,0 +1,238 @@
+PROJECT CONTEXT LOG (for a future AI session with no memory of earlier ones)
+Last updated: 2026-12-08, Phases 2-4 CODE WRITTEN BUT NOT EXECUTED (user's instruction: write code only;
+groupmates install winutils/SynapseML and run it, then report outputs/errors for debugging).
+
+=====================================================================
+1. GOAL AND CONSTRAINTS
+=====================================================================
+- GIKI semester Big Data Analytics project, team of 4. Each member owns one distinct subproblem
+  with its own module, config and results folder.
+- Instructor arc: Problem -> Literature -> Baselines -> Method -> Experiments -> Results.
+  Current milestone = mid-semester update (baselines running). Needs: goal, dataset details
+  (source, size, content), >=4 evaluation measures, baselines, experiment setting, results, next steps.
+- Dataset: Kaggle shashwatwork/dataco-smart-supply-chain-for-big-data-analysis.
+- Primary framing: late delivery risk prediction, binary target Late_delivery_risk.
+- PySpark MUST be used for LR, RF, GBT, LightGBM (LightGBM via SynapseML). Deep-learning baselines
+  (LSTM, CNN, transformers) are OUT OF SCOPE here; only an empty src/models/deep/ package + README.
+- Work in phases, stop for user review after each:
+  (1) data profile + algorithm list + structure  [DONE, executed]
+  (2) ingestion + features + 4 PySpark baselines   [CODE WRITTEN, not executed]
+  (3) additional algorithms                        [CODE WRITTEN, not executed]
+  (4) scalability benchmark + docs                 [CODE + ARCHITECTURE WRITTEN, not executed]
+  Current mode (user, 2026-12-08): write code only; the user's groupmates run it and the user brings back
+  outputs/errors to check correctness or debug.
+- Run code for real; never invent metrics; show errors if something fails.
+
+HARD RULES FROM THE USER (section 0 of the original prompt):
+- NO git write commands at all (no add/commit/push/stash/branch/etc.). Read-only git is fine.
+  The user reviews and commits everything.
+- No debris: no throwaway scripts, scratch notebooks or duplicate files. Every created file must be part
+  of the final structure. Temporary check files must be deleted immediately (inline heredoc checks are fine).
+- Never modify or delete raw data files.
+- After each phase, report what changed and why, directly and specifically.
+- Update this context.txt at the end of every phase.
+- Code must be readable and commented where non-obvious (user explains it line by line in a presentation).
+
+=====================================================================
+2. ENVIRONMENT (detected)
+=====================================================================
+- Windows 11 Pro, i5-1135G7 (4 cores / 8 threads), 15.7 GB RAM, ~10.1 GB free disk on C: (tight).
+- Python: TWO Python 3.13 installs exist. `python` on PATH = python.org 3.13.14
+  (C:\Users\ORACLE\AppData\Local\Programs\Python\Python313). `pip` on PATH = Microsoft Store Python, which
+  has pyspark 4.3.0. DO NOT use either directly; use the project venv.
+- Project venv: .venv (git-ignored, ~817 MB), created from the python.org 3.13.14.
+  Always run: .venv/Scripts/python ...
+  Installed: pyspark 4.1.4, py4j 0.10.9.9, PyYAML 6.0.4, pandas 3.1.2, pyarrow 26.0.1, numpy 2.5.5,
+  matplotlib 3.11.2, pytest 9.2.0.
+- Java 17.0.12 (Oracle JDK, on PATH; JAVA_HOME unset, works anyway).
+- Spark 4.1.4, Scala 2.13.17, Hadoop client 3.4.2. local[*] -> defaultParallelism 8.
+- SynapseML: Maven Central has only Scala 2.12 (Spark 3.5) builds up to 1.1.3. Spark 4 builds are on
+  https://mmlspark.blob.core.windows.net/maven: synapseml_2.13 / synapseml-lightgbm_2.13 versions
+  1.1.3-spark4.0 and 1.1.3-spark4.1 exist (pom HTTP 200); no 4.2 / 4.3 build. Hence PySpark is pinned to 4.1.4.
+  synapseml-lightgbm 1.1.3-spark4.1 depends on com.microsoft.ml.lightgbm:lightgbmlib:3.3.510.
+  NOT YET RUN. First Phase-2 task.
+- HADOOP_HOME is unset and there is no winutils.exe. Verified: Parquet WRITE FAILS with
+  "HADOOP_HOME and hadoop.home.dir are unset". CSV reading works. BLOCKER for Phase 2; user decision pending
+  (options: install winutils.exe + hadoop.dll for Hadoop 3.4.x into e.g. C:\hadoop\bin and set
+  HADOOP_HOME, or run under WSL2/Docker).
+
+=====================================================================
+3. FILES AND FOLDERS
+=====================================================================
+Phase 1 (executed):
+data/raw/                 Extracted from C:\Users\ORACLE\Downloads\archive.zip (NOT in the repo as the prompt claimed).
+.venv/                    Project venv (git-ignored). Only packages from requirements.txt.
+requirements.txt          pyspark==4.1.4, pyyaml, pandas, pyarrow, numpy, matplotlib, pytest.
+.gitignore                Project section appended (data/, spark-warehouse, metastore_db, .ivy2, results/**/models/, ...).
+src/ingestion/profiling.py + scripts/run_profile.py   PySpark profiler -> results/profile/, results/figures/profile_*.png
+docs/DATA_PROFILE.md      Written data profile.
+
+Phases 2-4 (written, NOT executed):
+README.md                 Setup (incl. winutils + SynapseML notes) and run order table.
+pytest.ini                testpaths=tests, pythonpath=. (tests import src without installation).
+configs/config.yaml       Shared: paths (order_items, dim_product, synthetic_dir), raw encoding, time.regime_break,
+                          splits (train_end 2017-01-01, val_end 2017-07-01, random_fractions), spark (incl. hadoop_home
+                          "C:/hadoop", SynapseML coordinates, legacy charsets, TIMESTAMP_NTZ).
+configs/classification.yaml  features, models, grids, fixed params, lightgbm_extra_params, leaky/profit diagnostics.
+configs/anomaly.yaml      populations, features, strategies (class_weight, undersample), grids, unsupervised scorers.
+configs/clustering.yaml   RFM features, algorithms, k_range 2-10, selection_k_min 3, PCA.
+configs/association.yaml  FPGrowth levels (product, category), min_support 0.01, min_confidence 0.1.
+configs/forecasting.yaml  department x week, lags [1,2,3,4,52], rolling [4,12], test_start 2017-04-01, 13 val weeks.
+configs/benchmark.yaml    data scaling 1/10/50x, cores 1/2/4/8 at 10x, shuffle partitions 8/16/64/200 at 10x.
+src/common/config.py      load_config(), load_task_config(task).
+src/common/spark_session.py  get_spark(): only SparkSession builder; Windows HADOOP_HOME wiring; SynapseML opt-in.
+src/common/io.py          read_raw_main (explicit schema + enforceSchema=False + FAILFAST), write_parquet (friendly
+                          Windows/Hadoop error), read_parquet.
+src/common/splits.py      time_split (on order_date), random_split_by_group (stratified, order-grouped, xxhash64-seeded).
+src/common/leakage.py     LEAKY_COLUMNS per task (late_delivery, fraud, demand, segmentation), QUESTIONABLE (profit),
+                          ID_COLUMNS; assert_no_leakage (catches derived names like *_idx); allow= for diagnostics.
+src/ingestion/clean.py    RAW_SCHEMA (53 cols), RENAMES (snake_case), DROPPED (with reasons), clean_raw (pure),
+                          check_product_dimension, ingest (writes order_items partitioned by order_year/order_month +
+                          dim_product + results/ingestion/ingestion_report.json).
+src/features/preprocessing.py  FeatureSpec, build_preprocessing_stages (onehot+scale / index), PreparedSplits (fit on
+                          train only, cached), categorical_slot_indexes, max_bins_for, slot_names.
+src/features/base.py      read_fact_with_products (broadcast dim), add_calendar_features, before_regime_break.
+src/features/late_delivery.py  item-level frame + order-level window aggregates + calendar; label = late_delivery_risk.
+src/features/fraud.py     order-level frame, label = SUSPECTED_FRAUD, customer history (prior orders, days since prev).
+src/features/customer_rfm.py   RFM + behaviour + department spend shares per customer.
+src/features/demand.py    weekly department demand, full grid, coverage filter, lags/rolling/calendar.
+src/models/tuning.py      expand_grid, tune_on_validation (fixed later-period validation set).
+src/models/classification/estimators.py  make_classifier (LR/RF/GBT/LightGBM), PREP_FOR, feature_importances.
+src/models/classification/baselines.py   majority_class, group_rate_rule, shipping_mode_rule.
+src/models/classification/train.py       LateDeliveryExperiment: time split + tuning, reference rows, LEAKY GBT,
+                          profit ablation, random split; writes metrics_all.csv, tuning_log.csv, best_params.json,
+                          confusion_matrices_time_split.json, feature_importance_*.csv, run_info.json, summary.md, figures.
+src/models/anomaly/unsupervised.py  kmeans_distance_scores (SQL higher-order funcs), isolation_forest_scores (SynapseML).
+src/models/anomaly/train.py         FraudExperiment: populations x models x strategies, val-tuned thresholds.
+src/models/clustering/train.py      KMeans/Bisecting/GMM k sweep, final KMeans, segment profiles, PCA plot.
+src/models/association/train.py     FPGrowth per level; rules/itemsets CSV + summary counts (rules with lift > 1).
+src/models/forecasting/train.py     baselines (naive, seasonal naive, rolling mean) + GBT/RF/GLR; test predictions CSV.
+src/models/deep/README.md           placeholder for LSTM/CNN/transformers (out of scope).
+src/evaluation/metrics.py   classification/regression/clustering metrics, curve points, best-F1 threshold.
+src/evaluation/reporting.py task_results_dir, figures_dir, save_json, save_csv, markdown_table, run_metadata.
+src/evaluation/plots.py     metric bars, ROC/PR, feature importance, confusion matrices, elbow/silhouette, PCA,
+                          forecast lines, benchmark lines, speed-up.
+src/benchmarks/scalability.py  replicate (cross join with broadcast range, ID offsets, jitter, is_synthetic), timing grid,
+                          disk-space check, cleanup.
+scripts/run_ingestion.py, run_baselines.py (--models, --skip-random-split, --skip-diagnostics), run_fraud.py,
+  run_segmentation.py, run_basket.py, run_forecasting.py, run_benchmark.py   thin argparse wrappers.
+tests/conftest.py (local[2] session), test_splits.py, test_leakage.py, test_feature_pipeline.py, test_metrics.py,
+  test_ingestion.py   - in-memory only, no file writes, so they run without winutils.
+docs/ARCHITECTURE.md      Full architecture (no model metrics yet).
+
+=====================================================================
+4. DATASET FINDINGS (verified with PySpark)
+=====================================================================
+- Main CSV: 180,519 rows x 53 cols, 91.5 MB. ENCODING = WINDOWS-1252 (cp1252), not UTF-8, not strictly latin-1
+  (bytes 0x8A/0x8E/0x92 = Š/Ž/’). As UTF-8: 66,332 rows contain U+FFFD; as windows-1252: 0.
+  Spark 4 needs spark.sql.legacy.javaCharsets=true to accept windows-1252 (else INVALID_PARAMETER_VALUE.CHARSET).
+  6 Order City values contain a literal '?' in the source (unrecoverable).
+- Access logs: 469,977 rows, 2017-09-01 -> 2018-02-01, 76 products (72 match main), no customer/order key.
+- Description file: 52 field descriptions. Latitude/Longitude/Customer State/Street describe the STORE.
+- No duplicate rows. Nulls only in Order Zipcode (86.2%), Product Description (100%), Customer Lname (8), Customer Zipcode (3).
+- TARGET: 1 (late) = 98,977 (54.83%), 0 = 81,542 (45.17%). The prompt's "55% not late" is reversed.
+- Dates (format M/d/yyyy H:mm, 0 parse failures): orders 2015-01-01 00:00 -> 2018-01-31 23:38, all 1,127 days present,
+  47-69 orders/day (median 58).
+- Granularity: one row per order item; 65,752 orders (1-5 rows each). Target, order_ts, shipping mode, status,
+  customer, real days and order city are constant within 100% of orders.
+- Entities: 20,652 customers, 118 products, 50 category names / 51 ids (Electronics has ids 13 and 37),
+  11 departments, 5 markets, 23 regions, 164 order countries, 3,597 order cities; customers in 2 countries.
+- GENERATOR ARTIFACTS: (a) markets rotate in monthly time blocks (LATAM -> Europe -> Pacific Asia -> USCA -> all
+  (2016-08..2017-01) -> LATAM -> Europe -> Pacific Asia); (b) regime break 2017-10-01: 1 item/order, 8-20 products/month,
+  sales drop, 81 of 8,403 post-break customers seen before; (c) placeholders Mary/Smith/Caguas; uniform discount levels.
+- Exact duplicates: Benefit per order = Order Profit Per Order; Sales per customer = Order Item Total;
+  Order Item Product Price = Product Price; Order Customer Id = Customer Id; Order Item Cardprod Id = Product Card Id;
+  Product Category Id = Category Id; Product Image 1:1 Product Name.
+  Identities: Sales = price*qty (100%); Order Item Total = Sales - Discount (100%).
+- IDs are sequential in time (Order Id vs Order Item Id r = 0.9996), so never use them as features.
+- DROP: PII (Customer Email, Password, Fname, Lname, Street, Zipcode), constants (Product Description, Product Status,
+  Email, Password), Order Zipcode, the duplicate columns above.
+- LEAKAGE (late delivery): target = real_days > scheduled_days EXCEPT shipping-canceled rows (all 4,423 rule
+  mismatches are 'Shipping canceled'). Delivery Status determines the target exactly. Ship date - order date = real
+  days (94.6% exactly, else +/-0.5 day). Order Status is post-placement (CANCELED / SUSPECTED_FRAUD => target 0).
+  EXCLUDED: Days for shipping (real), Delivery Status, shipping date, Order Status, Late_delivery_risk.
+  EXCLUDED BY DEFAULT (ablation in Phase 2): Order Item Profit Ratio, Order Profit Per Order.
+- SIGNAL: Shipping Mode fully determines scheduled days (Same Day 0, First 1, Second 2, Standard 4). Real days are
+  uniform within each mode: First always 2 (late rate 1.000 excl. canceled), Second 2-6, Standard 2-6, Same Day 0/1.
+  Late rate is flat across market/segment/department. Shipping-mode majority rule accuracy = 0.6953 (= realistic ceiling).
+- FRAUD: SUSPECTED_FRAUD = 4,062 rows / 1,488 orders (2.26% of orders), ONLY with Type=TRANSFER (8.14% of TRANSFER rows),
+  flat across other features, no customer persistence. Delivery Status / Late_delivery_risk / Order Status leak it.
+- DEMAND: weekly total qty CV 5.7%, lag-1 autocorr 0.28 (near white noise); department series CV 7-35%.
+- BASKET: max lift among category pairs with >=1% support = 0.96 (no complementarity).
+- ALS: density 4.15%, top-10 products = 77% of pairs, 43% single-order customers, repeat share 23% ~ popularity.
+
+=====================================================================
+5. DECISIONS MADE (and why)
+=====================================================================
+- Data extracted from ~/Downloads/archive.zip into data/raw/.
+- Project .venv with PySpark 4.1.4: only Spark 4 line with a SynapseML build.
+- TIMESTAMP_NTZ, legacy javaCharsets, ANSI left on (try_* functions), shuffle partitions 16, driver memory 6g.
+- 2026-12-08 user instruction: do NOT install packages (winutils/SynapseML) and do NOT run the pipeline; write code
+  and architecture only. Groupmates install/run; the user brings back outputs for debugging.
+- Phase-1 open decisions were not answered; defaults used and made configurable: team split as proposed, time split
+  train <2017-01-01, val <2017-07-01, test >=2017-07-01.
+- Fact table keeps leaky columns (needed for labels and the labelled leaky run); the guard keeps them out of features.
+- Product attributes split into dim_product (118 rows, broadcast); customer attributes stay in the fact table
+  (functional dependency customer -> city/segment was never verified).
+- High-cardinality order_city/order_state/customer_city excluded from classification features.
+- Tuning = grid on fixed later validation set (TrainValidationSplit semantics without random validation rows);
+  refit on train+val; test once. Random split reuses time-split best params.
+- maxBins computed from the FULL frame (random-split train can contain categories missing in time-split train).
+- Fraud: order-level, stratified random split; thresholds picked on validation by max F1.
+- Forecasting/basket restricted to pre-break data; segmentation uses all data (descriptive).
+- Benchmark replication via crossJoin(broadcast(range(N))) instead of N unions.
+- LightGBM native-on-sample fallback NOT written yet (only if SynapseML truly fails in the first run).
+
+=====================================================================
+6. COMMANDS (repo root; Windows paths)
+=====================================================================
+Tests:        .venv/Scripts/python -m pytest -q
+Profile:      .venv/Scripts/python scripts/run_profile.py            (executed, ~4 min)
+Ingestion:    .venv/Scripts/python scripts/run_ingestion.py          (needs winutils.exe + hadoop.dll in C:\hadoop\bin)
+Baselines:    .venv/Scripts/python scripts/run_baselines.py [--models ...] [--skip-random-split] [--skip-diagnostics]
+Fraud:        .venv/Scripts/python scripts/run_fraud.py
+Segmentation: .venv/Scripts/python scripts/run_segmentation.py
+Basket:       .venv/Scripts/python scripts/run_basket.py
+Forecasting:  .venv/Scripts/python scripts/run_forecasting.py
+Benchmark:    .venv/Scripts/python scripts/run_benchmark.py
+
+=====================================================================
+7. MODULE STATUS
+=====================================================================
+profiling                         done, executed
+common, ingestion/clean, features, models/*, evaluation, benchmarks, scripts, tests
+                                  written, py_compile OK, YAML OK, NOT EXECUTED (unit tests not run either)
+models/deep                       placeholder README only (by design)
+docs/DATA_PROFILE.md              done
+docs/ARCHITECTURE.md              done (results section to be filled after runs)
+
+=====================================================================
+8. RESULTS SO FAR
+=====================================================================
+No models trained yet. Reference numbers from profiling: majority-class accuracy 0.5483; shipping-mode majority
+rule accuracy 0.6953 (full data).
+
+=====================================================================
+9. PROBLEMS ENCOUNTERED AND FIXES
+=====================================================================
+- Dataset not in repo -> found ~/Downloads/archive.zip, extracted to data/raw/.
+- `python -I` hides user site-packages; pip/python point at different installs -> project .venv.
+- Spark 4 rejects 'windows-1252' CSV charset -> spark.sql.legacy.javaCharsets=true.
+- corr() DIVIDE_BY_ZERO under ANSI for the constant Product Status -> skip zero-variance columns.
+- Timestamps shown +5h -> TIMESTAMP_NTZ.
+- Parquet write fails on Windows without winutils -> HADOOP_HOME wiring in spark_session.py + friendly error in io.py;
+  binaries to be installed by the team.
+- Code review before hand-off: maxBins from time-split train could be too small for the random split -> use full frame.
+
+=====================================================================
+10. NEXT STEPS (prioritised)
+=====================================================================
+1. Team: install winutils.exe + hadoop.dll (Hadoop 3.4.x) into C:\hadoop\bin; pip install -r requirements.txt.
+2. Run pytest; then run_ingestion.py; report ingestion_report.json and any error text.
+3. Run run_baselines.py (first with --models logistic_regression random_forest gbt --skip-random-split if a fast
+   check is wanted, then the full run incl. lightgbm). Report metrics table and errors.
+4. If SynapseML LightGBM fails: collect the full stack trace; try lightgbm_extra_params
+   {dataTransferMode: bulk, useBarrierExecutionMode: false}; if still failing, implement the flagged fallback
+   (native lightgbm on a collected sample).
+5. Run fraud, segmentation, basket, forecasting, benchmark; fill results into docs (ARCHITECTURE results section,
+   written comparison of baselines) and update this file.

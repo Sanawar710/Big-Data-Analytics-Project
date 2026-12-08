@@ -1,0 +1,553 @@
+{
+  "environment": {
+    "python": "3.13.14",
+    "spark": "4.1.4",
+    "scala": "2.13.17",
+    "java": "17.0.12",
+    "hadoop_client": "3.4.2",
+    "master": "local[*]",
+    "default_parallelism": "8",
+    "shuffle_partitions": "16"
+  },
+  "files": [
+    {
+      "file": "DataCoSupplyChainDataset.csv",
+      "bytes": 95910149,
+      "mb": 91.47,
+      "physical_lines": 180520
+    },
+    {
+      "file": "DescriptionDataCoSupplyChain.csv",
+      "bytes": 3444,
+      "mb": 0.0,
+      "physical_lines": 53
+    },
+    {
+      "file": "tokenized_access_logs.csv",
+      "bytes": 95446364,
+      "mb": 91.02,
+      "physical_lines": 469978
+    }
+  ],
+  "encoding_check": {
+    "rows_with_U+FFFD_as_UTF-8": 66332,
+    "rows_with_U+FFFD_as_windows-1252": 0,
+    "sample_non_ascii_order_cities": [
+      "Seúl",
+      "Camagüey",
+      "Maceió",
+      "Tuxtla Gutiérrez",
+      "El Limón",
+      "Antiguo Cuscatlán",
+      "Camaçari",
+      "Morón",
+      "Teherán",
+      "Rolândia",
+      "León",
+      "Araranguá"
+    ],
+    "order_city_values_with_literal_question_mark": 6
+  },
+  "shape": {
+    "rows": 180519,
+    "columns": 53
+  },
+  "schema": {
+    "Type": "string",
+    "Days for shipping (real)": "int",
+    "Days for shipment (scheduled)": "int",
+    "Benefit per order": "double",
+    "Sales per customer": "double",
+    "Delivery Status": "string",
+    "Late_delivery_risk": "int",
+    "Category Id": "int",
+    "Category Name": "string",
+    "Customer City": "string",
+    "Customer Country": "string",
+    "Customer Email": "string",
+    "Customer Fname": "string",
+    "Customer Id": "int",
+    "Customer Lname": "string",
+    "Customer Password": "string",
+    "Customer Segment": "string",
+    "Customer State": "string",
+    "Customer Street": "string",
+    "Customer Zipcode": "int",
+    "Department Id": "int",
+    "Department Name": "string",
+    "Latitude": "double",
+    "Longitude": "double",
+    "Market": "string",
+    "Order City": "string",
+    "Order Country": "string",
+    "Order Customer Id": "int",
+    "order date (DateOrders)": "string",
+    "Order Id": "int",
+    "Order Item Cardprod Id": "int",
+    "Order Item Discount": "double",
+    "Order Item Discount Rate": "double",
+    "Order Item Id": "int",
+    "Order Item Product Price": "double",
+    "Order Item Profit Ratio": "double",
+    "Order Item Quantity": "int",
+    "Sales": "double",
+    "Order Item Total": "double",
+    "Order Profit Per Order": "double",
+    "Order Region": "string",
+    "Order State": "string",
+    "Order Status": "string",
+    "Order Zipcode": "int",
+    "Product Card Id": "int",
+    "Product Category Id": "int",
+    "Product Description": "string",
+    "Product Image": "string",
+    "Product Name": "string",
+    "Product Price": "double",
+    "Product Status": "int",
+    "shipping date (DateOrders)": "string",
+    "Shipping Mode": "string"
+  },
+  "constant_columns": [
+    "Customer Email",
+    "Customer Password",
+    "Product Description",
+    "Product Status"
+  ],
+  "mostly_missing_columns_gt50pct": [
+    {
+      "column": "Order Zipcode",
+      "missing_pct": 86.24
+    },
+    {
+      "column": "Product Description",
+      "missing_pct": 100.0
+    }
+  ],
+  "unique_per_row_columns": [
+    "Order Item Id"
+  ],
+  "duplicates": {
+    "exact_duplicate_rows": 0,
+    "duplicate_rows_ignoring_Order_Item_Id": 0
+  },
+  "target_distribution": {
+    "0": {
+      "rows": 81542,
+      "pct": 45.171
+    },
+    "1": {
+      "rows": 98977,
+      "pct": 54.829
+    }
+  },
+  "monetary_identities_frac_rows_holding": {
+    "Sales == ItemPrice * Quantity": 1.0,
+    "OrderItemTotal == Sales - Discount": 1.0,
+    "Discount == Sales * DiscountRate": 0.944444,
+    "ProfitPerOrder == OrderItemTotal * ProfitRatio": 0.642725,
+    "SalesPerCustomer == OrderItemTotal": 1.0,
+    "BenefitPerOrder == ProfitPerOrder": 1.0,
+    "OrderItemProductPrice == ProductPrice": 1.0
+  },
+  "id_pair_checks": {
+    "Customer Id == Order Customer Id": 1.0,
+    "Product Card Id == Order Item Cardprod Id": 1.0,
+    "Category Id == Product Category Id": 1.0,
+    "max distinct Category Id per Category Name": 2,
+    "max distinct Department Id per Department Name": 1,
+    "max distinct Product Card Id per Product Name": 1
+  },
+  "leakage_checks": {
+    "target == (real_days > scheduled_days)": 0.975498,
+    "ship_ts == order_ts + real_days": 0.946061,
+    "rule_mismatch_rows_by_delivery_status": {
+      "Shipping canceled": 4423
+    },
+    "ship_minus_order_minus_real_days_distribution": {
+      "0.5": 5080,
+      "-0.5": 4657,
+      "0.0": 170782
+    },
+    "late_rate_by_shipping_mode": {
+      "Standard Class": 0.3807,
+      "First Class": 0.9532,
+      "Second Class": 0.7663,
+      "Same Day": 0.4574
+    },
+    "shipping_mode_majority_rule_accuracy": 0.695284
+  },
+  "entity_counts": {
+    "Order Id": 65752,
+    "Order Item Id": 180519,
+    "Customer Id": 20652,
+    "Product Card Id": 118,
+    "Product Name": 118,
+    "Category Id": 51,
+    "Department Id": 11,
+    "Market": 5,
+    "Order Region": 23,
+    "Order Country": 164,
+    "Order State": 1089,
+    "Order City": 3597,
+    "Customer Country": 2,
+    "Customer City": 563
+  },
+  "order_granularity": {
+    "n_orders": 65752,
+    "rows_per_order_distribution": {
+      "1": 19850,
+      "2": 11447,
+      "3": 11398,
+      "4": 11704,
+      "5": 11353
+    },
+    "distinct_products_per_order_distribution": {
+      "1": 21174,
+      "2": 14174,
+      "3": 15102,
+      "4": 11575,
+      "5": 3727
+    },
+    "distinct_categories_per_order_distribution": {
+      "1": 21189,
+      "2": 14204,
+      "3": 15159,
+      "4": 11551,
+      "5": 3649
+    },
+    "frac_orders_constant_target": 1.0,
+    "frac_orders_constant_order_ts": 1.0,
+    "frac_orders_constant_ship_mode": 1.0,
+    "frac_orders_constant_status": 1.0,
+    "frac_orders_constant_customer": 1.0,
+    "frac_orders_constant_real_days": 1.0,
+    "frac_orders_constant_order_city": 1.0
+  },
+  "time": {
+    "min_order_ts": "2015-01-01 00:00:00",
+    "max_order_ts": "2018-01-31 23:38:00",
+    "min_ship_ts": "2015-01-03 00:00:00",
+    "max_ship_ts": "2018-02-06 22:14:00",
+    "order_ts_parse_failures": 0,
+    "ship_ts_parse_failures": 0,
+    "days_with_orders": 1127,
+    "first_day": "2015-01-01",
+    "last_day": "2018-01-31",
+    "min_orders_per_day": 47,
+    "median_orders_per_day": 58,
+    "max_orders_per_day": 69,
+    "calendar_days_in_range": 1127,
+    "active_markets_by_month": {
+      "2015-01": [
+        "LATAM"
+      ],
+      "2015-02": [
+        "LATAM"
+      ],
+      "2015-03": [
+        "LATAM"
+      ],
+      "2015-04": [
+        "LATAM"
+      ],
+      "2015-05": [
+        "Europe",
+        "LATAM"
+      ],
+      "2015-06": [
+        "Europe"
+      ],
+      "2015-07": [
+        "Europe"
+      ],
+      "2015-08": [
+        "Europe"
+      ],
+      "2015-09": [
+        "Europe"
+      ],
+      "2015-10": [
+        "Europe",
+        "Pacific Asia"
+      ],
+      "2015-11": [
+        "Pacific Asia"
+      ],
+      "2015-12": [
+        "Pacific Asia"
+      ],
+      "2016-01": [
+        "Pacific Asia"
+      ],
+      "2016-02": [
+        "Pacific Asia"
+      ],
+      "2016-03": [
+        "Pacific Asia"
+      ],
+      "2016-04": [
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2016-05": [
+        "USCA"
+      ],
+      "2016-06": [
+        "USCA"
+      ],
+      "2016-07": [
+        "USCA"
+      ],
+      "2016-08": [
+        "Africa",
+        "Europe",
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2016-09": [
+        "Africa",
+        "Europe",
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2016-10": [
+        "Africa",
+        "Europe",
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2016-11": [
+        "Africa",
+        "Europe",
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2016-12": [
+        "Africa",
+        "Europe",
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2017-01": [
+        "Africa",
+        "Europe",
+        "LATAM",
+        "Pacific Asia",
+        "USCA"
+      ],
+      "2017-02": [
+        "LATAM"
+      ],
+      "2017-03": [
+        "LATAM"
+      ],
+      "2017-04": [
+        "LATAM"
+      ],
+      "2017-05": [
+        "LATAM"
+      ],
+      "2017-06": [
+        "Europe",
+        "LATAM"
+      ],
+      "2017-07": [
+        "Europe"
+      ],
+      "2017-08": [
+        "Europe"
+      ],
+      "2017-09": [
+        "Europe"
+      ],
+      "2017-10": [
+        "Europe"
+      ],
+      "2017-11": [
+        "Europe",
+        "Pacific Asia"
+      ],
+      "2017-12": [
+        "Pacific Asia"
+      ],
+      "2018-01": [
+        "Pacific Asia"
+      ]
+    }
+  },
+  "customer_product": {
+    "customers": 20652,
+    "products": 118,
+    "distinct_customer_product_pairs": 101196,
+    "interaction_matrix_density": 0.041526,
+    "customers_with_single_order": 8884,
+    "customers_with_single_order_pct": 43.02,
+    "orders_per_customer_q25_50_75_90_99": [
+      1.0,
+      3.0,
+      5.0,
+      7.0,
+      10.0
+    ],
+    "products_per_customer_q25_50_75_90_99": [
+      1.0,
+      5.0,
+      8.0,
+      10.0,
+      13.0
+    ],
+    "top10_products_share_of_customer_product_pairs": 0.7725
+  },
+  "fraud": {
+    "fraud_rows": 4062,
+    "fraud_orders": 1488,
+    "orders": 65752,
+    "fraud_order_rate": 0.02263,
+    "order_status_row_counts": {
+      "COMPLETE": 59491,
+      "PENDING_PAYMENT": 39832,
+      "PROCESSING": 21902,
+      "PENDING": 20227,
+      "CLOSED": 19616,
+      "ON_HOLD": 9804,
+      "SUSPECTED_FRAUD": 4062,
+      "CANCELED": 3692,
+      "PAYMENT_REVIEW": 1893
+    }
+  },
+  "signal_checks": {
+    "late_rate_[min,max,levels]_by_feature": {
+      "Market": [
+        0.5436,
+        0.5521,
+        5
+      ],
+      "Customer Segment": [
+        0.5472,
+        0.5507,
+        3
+      ],
+      "Type": [
+        0.4854,
+        0.5753,
+        4
+      ],
+      "Department Name": [
+        0.5444,
+        0.5894,
+        11
+      ],
+      "Order Region": [
+        0.488,
+        0.5796,
+        23
+      ]
+    },
+    "late_rate_by_shipping_mode_excluding_canceled": {
+      "Standard Class": 0.3977,
+      "First Class": 1.0,
+      "Second Class": 0.7983,
+      "Same Day": 0.4793
+    },
+    "fraud_rate_within_TRANSFER_[min,max,levels]_by_feature": {
+      "Market": [
+        0.0742,
+        0.0856,
+        5
+      ],
+      "Customer Segment": [
+        0.0746,
+        0.086,
+        3
+      ],
+      "Shipping Mode": [
+        0.0785,
+        0.0878,
+        4
+      ],
+      "Department Name": [
+        0.0707,
+        0.1068,
+        11
+      ],
+      "Order Region": [
+        0.0444,
+        0.1092,
+        23
+      ]
+    },
+    "order_status_within_TRANSFER": {
+      "CANCELED": 3692,
+      "PROCESSING": 21902,
+      "SUSPECTED_FRAUD": 4062,
+      "PENDING": 20227
+    },
+    "late_rate_given_previous_order_late": {
+      "1": [
+        24703,
+        0.5448
+      ],
+      "0": [
+        20397,
+        0.553
+      ]
+    },
+    "transfer_fraud_rate_given_customer_had_earlier_fraud": {
+      "1": [
+        785,
+        0.0752
+      ],
+      "0": [
+        6085,
+        0.0804
+      ]
+    },
+    "total_weekly_qty_cv_and_lag1_autocorr_pre_break": [
+      0.0574,
+      0.279
+    ],
+    "category_pair_lift": {
+      "pairs": 411,
+      "lift_p01_p50_p99_all_pairs": [
+        0.399,
+        0.922,
+        9.319
+      ],
+      "pairs_with_support_ge_1pct": 43,
+      "max_lift_among_support_ge_1pct": 0.9622
+    },
+    "later_pairs_repeating_first_order_product": [
+      18037,
+      78324,
+      0.2303
+    ],
+    "post_2017-10-01_customers_[total,seen_before]": [
+      8403,
+      81
+    ],
+    "post_2017-10-01_products_[total,seen_before]": [
+      31,
+      13
+    ]
+  },
+  "access_logs": {
+    "rows": 469977,
+    "min_ts": "2017-09-01 06:00:00",
+    "max_ts": "2018-01-31 23:58:00",
+    "distinct_products": 76,
+    "distinct_ips": 3340,
+    "ts_parse_failures": 0,
+    "products_also_in_main_dataset": 72,
+    "columns": [
+      "Product",
+      "Category",
+      "Date",
+      "Month",
+      "Hour",
+      "Department",
+      "ip",
+      "url"
+    ]
+  },
+  "profile_runtime_sec": 251.0
+}
