@@ -14,10 +14,15 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from pyspark.ml import Pipeline, PipelineModel, PipelineStage
+from typing import Union
+
+from pyspark.ml import Estimator, Pipeline, PipelineModel, Transformer
 from pyspark.ml.feature import OneHotEncoder, StandardScaler, StringIndexer, VectorAssembler
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
+
+# pyspark only defines PipelineStage in its type stubs (not importable at runtime).
+PipelineStage = Union[Estimator, Transformer]
 
 
 @dataclass(frozen=True)

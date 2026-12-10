@@ -1,0 +1,302 @@
+feature,importance
+shipping_mode_ohe_First Class,0.6494582118990386
+shipping_mode_ohe_Standard Class,0.5372357427595552
+shipping_mode_ohe_Same Day,0.2441175715650054
+payment_type_ohe_TRANSFER,0.1587477049714648
+shipping_mode_ohe_Second Class,0.12707659736527316
+scheduled_shipping_days,0.11584976130866727
+order_hour,0.07963672160764917
+order_country_ohe_República Democrática del Congo,0.0015594359365983933
+order_country_ohe_Canada,0.0007955426114045457
+order_region_ohe_Canada,0.0007955426114045457
+payment_type_ohe___unknown,0.0
+customer_segment_ohe_Consumer,0.0
+customer_segment_ohe_Corporate,0.0
+customer_segment_ohe_Home Office,0.0
+category_name_ohe_Shop By Sport,0.0
+order_region_ohe_Eastern Asia,0.0
+category_name_ohe___unknown,0.0
+category_name_ohe_Electronics,0.0
+category_name_ohe_Accessories,0.0
+category_name_ohe_Golf Balls,0.0
+category_name_ohe_Girls' Apparel,0.0
+category_name_ohe_Trade-In,0.0
+category_name_ohe_Golf Gloves,0.0
+category_name_ohe_Hockey,0.0
+category_name_ohe_Baseball & Softball,0.0
+category_name_ohe_Tennis & Racquet,0.0
+category_name_ohe_Hunting & Shooting,0.0
+category_name_ohe_Fitness Accessories,0.0
+category_name_ohe_Golf Apparel,0.0
+category_name_ohe_Golf Shoes,0.0
+category_name_ohe_Boxing & MMA,0.0
+customer_segment_ohe___unknown,0.0
+order_region_ohe_US Center,0.0
+order_region_ohe_Northern Europe,0.0
+order_region_ohe_West Asia,0.0
+order_region_ohe_Southern Europe,0.0
+order_region_ohe_Caribbean,0.0
+order_region_ohe_South of  USA,0.0
+order_region_ohe_Eastern Europe,0.0
+order_region_ohe_West Africa,0.0
+order_region_ohe_East Africa,0.0
+order_region_ohe_Central Africa,0.0
+order_region_ohe_Southern Africa,0.0
+order_region_ohe_Central Asia,0.0
+order_region_ohe___unknown,0.0
+order_country_ohe_Estados Unidos,0.0
+order_country_ohe_Francia,0.0
+order_country_ohe_Australia,0.0
+order_country_ohe_México,0.0
+order_country_ohe_Alemania,0.0
+order_country_ohe_China,0.0
+order_country_ohe_Brasil,0.0
+order_country_ohe_Reino Unido,0.0
+order_country_ohe_India,0.0
+order_country_ohe_Indonesia,0.0
+order_country_ohe_Turquía,0.0
+order_country_ohe_Italia,0.0
+order_country_ohe_España,0.0
+order_country_ohe_Nigeria,0.0
+order_country_ohe_El Salvador,0.0
+order_country_ohe_Cuba,0.0
+order_country_ohe_República Dominicana,0.0
+order_country_ohe_Filipinas,0.0
+order_country_ohe_Honduras,0.0
+order_country_ohe_Nueva Zelanda,0.0
+order_country_ohe_Nicaragua,0.0
+order_country_ohe_Guatemala,0.0
+order_country_ohe_Irán,0.0
+order_country_ohe_Países Bajos,0.0
+order_country_ohe_Egipto,0.0
+order_country_ohe_Argentina,0.0
+order_country_ohe_Marruecos,0.0
+order_country_ohe_SudAfrica,0.0
+order_country_ohe_Panamá,0.0
+order_country_ohe_Ucrania,0.0
+order_region_ohe_North Africa,0.0
+order_country_ohe_Colombia,0.0
+order_country_ohe_Irak,0.0
+order_country_ohe_Rusia,0.0
+order_country_ohe_Austria,0.0
+order_country_ohe_Arabia Saudí,0.0
+order_country_ohe_Tailandia,0.0
+order_country_ohe_Vietnam,0.0
+order_country_ohe_Japón,0.0
+order_country_ohe_Polonia,0.0
+order_country_ohe_Pakistán,0.0
+order_country_ohe_Venezuela,0.0
+order_country_ohe_Suecia,0.0
+order_country_ohe_Corea del Sur,0.0
+order_country_ohe_Malasia,0.0
+order_country_ohe_Argelia,0.0
+order_country_ohe_Chile,0.0
+order_country_ohe_Perú,0.0
+order_country_ohe_Bangladés,0.0
+order_country_ohe_Rumania,0.0
+order_country_ohe_Bélgica,0.0
+order_country_ohe_Singapur,0.0
+order_country_ohe_Myanmar (Birmania),0.0
+order_country_ohe_Tanzania,0.0
+order_country_ohe_Irlanda,0.0
+order_country_ohe_Angola,0.0
+order_country_ohe_Camerún,0.0
+order_country_ohe_Haití,0.0
+order_country_ohe_Kazajistán,0.0
+order_country_ohe_Senegal,0.0
+order_country_ohe_Sudán,0.0
+order_country_ohe_Zambia,0.0
+order_country_ohe_Israel,0.0
+order_country_ohe_Ghana,0.0
+order_country_ohe_Kenia,0.0
+order_country_ohe_Costa de Marfil,0.0
+order_country_ohe_Mozambique,0.0
+order_country_ohe_Noruega,0.0
+order_country_ohe_Suiza,0.0
+order_country_ohe_Bielorrusia,0.0
+order_country_ohe_Zimbabue,0.0
+order_country_ohe_República Checa,0.0
+order_country_ohe_Portugal,0.0
+order_country_ohe_Finlandia,0.0
+order_country_ohe_Ecuador,0.0
+order_country_ohe_Dinamarca,0.0
+order_country_ohe_Hungría,0.0
+order_country_ohe_Bulgaria,0.0
+order_country_ohe_Afganistán,0.0
+order_country_ohe_Madagascar,0.0
+order_country_ohe_Somalia,0.0
+order_country_ohe_Camboya,0.0
+order_country_ohe_Bolivia,0.0
+order_country_ohe_Libia,0.0
+order_country_ohe_Uzbekistán,0.0
+order_country_ohe_Togo,0.0
+order_country_ohe_Níger,0.0
+order_country_ohe_Mali,0.0
+order_country_ohe_Jamaica,0.0
+order_country_ohe_Uganda,0.0
+order_country_ohe_Lituania,0.0
+order_country_ohe_Jordania,0.0
+order_country_ohe_Georgia,0.0
+order_country_ohe_Benín,0.0
+order_country_ohe_Ruanda,0.0
+order_country_ohe_Uruguay,0.0
+order_country_ohe_Moldavia,0.0
+order_country_ohe_Mongolia,0.0
+order_country_ohe_Nepal,0.0
+order_country_ohe_Kirguistán,0.0
+order_country_ohe_Croacia,0.0
+order_country_ohe_Siria,0.0
+order_country_ohe_Martinica,0.0
+order_country_ohe_Barbados,0.0
+order_country_ohe_Trinidad y Tobago,0.0
+order_country_ohe_Hong Kong,0.0
+order_country_ohe_Yemen,0.0
+order_country_ohe_Azerbaiyán,0.0
+order_country_ohe_Papúa Nueva Guinea,0.0
+order_country_ohe_Turkmenistán,0.0
+order_country_ohe_Guinea,0.0
+order_country_ohe_Bosnia y Herzegovina,0.0
+order_country_ohe_Paraguay,0.0
+order_country_ohe_Gabón,0.0
+order_country_ohe_Sierra Leona,0.0
+order_country_ohe_Túnez,0.0
+order_country_ohe_Emiratos Árabes Unidos,0.0
+order_country_ohe_Yibuti,0.0
+order_country_ohe_Guinea-Bissau,0.0
+order_country_ohe_Albania,0.0
+order_country_ohe_Taiwán,0.0
+order_country_ohe_Liberia,0.0
+order_country_ohe_Estonia,0.0
+order_country_ohe_Etiopía,0.0
+order_country_ohe_Qatar,0.0
+order_country_ohe_República Centroafricana,0.0
+order_country_ohe_Costa Rica,0.0
+order_country_ohe_Mauritania,0.0
+order_country_ohe_Eslovaquia,0.0
+order_country_ohe_Lesoto,0.0
+order_country_ohe_Namibia,0.0
+order_country_ohe_Líbano,0.0
+order_country_ohe_Grecia,0.0
+order_country_ohe_Botsuana,0.0
+order_country_ohe_República del Congo,0.0
+order_country_ohe_Burkina Faso,0.0
+order_country_ohe_Guadalupe,0.0
+order_country_ohe_Montenegro,0.0
+order_country_ohe_Sri Lanka,0.0
+order_country_ohe_Guyana,0.0
+order_country_ohe_Omán,0.0
+order_country_ohe_Belice,0.0
+order_country_ohe_Tayikistán,0.0
+order_country_ohe_Eslovenia,0.0
+order_country_ohe_Luxemburgo,0.0
+order_country_ohe_Armenia,0.0
+order_country_ohe_Chipre,0.0
+order_country_ohe_Macedonia,0.0
+order_country_ohe_República de Gambia,0.0
+order_country_ohe_Suazilandia,0.0
+order_country_ohe_Sudán del Sur,0.0
+order_country_ohe_Surinam,0.0
+order_country_ohe_Baréin,0.0
+order_country_ohe_Bután,0.0
+order_country_ohe_Laos,0.0
+order_country_ohe_Chad,0.0
+order_country_ohe_Guayana Francesa,0.0
+order_country_ohe_Eritrea,0.0
+order_country_ohe_Guinea Ecuatorial,0.0
+order_country_ohe_Kuwait,0.0
+order_country_ohe_Sáhara Occidental,0.0
+order_country_ohe_Burundi,0.0
+order_country_ohe_Serbia,0.0
+order_country_ohe___unknown,0.0
+customer_state_ohe_PR,0.0
+customer_state_ohe_CA,0.0
+customer_state_ohe_NY,0.0
+customer_state_ohe_TX,0.0
+customer_state_ohe_IL,0.0
+customer_state_ohe_FL,0.0
+customer_state_ohe_OH,0.0
+customer_state_ohe_PA,0.0
+customer_state_ohe_MI,0.0
+customer_state_ohe_AZ,0.0
+customer_state_ohe_NJ,0.0
+customer_state_ohe_MD,0.0
+customer_state_ohe_GA,0.0
+customer_state_ohe_NC,0.0
+customer_state_ohe_CO,0.0
+customer_state_ohe_VA,0.0
+customer_state_ohe_MA,0.0
+shipping_mode_ohe___unknown,0.0
+customer_state_ohe_OR,0.0
+customer_state_ohe_NV,0.0
+customer_state_ohe_MO,0.0
+customer_state_ohe_HI,0.0
+customer_state_ohe_CT,0.0
+customer_state_ohe_LA,0.0
+customer_state_ohe_NM,0.0
+customer_state_ohe_UT,0.0
+customer_state_ohe_WA,0.0
+customer_state_ohe_WI,0.0
+customer_state_ohe_MN,0.0
+customer_state_ohe_SC,0.0
+customer_state_ohe_IN,0.0
+customer_state_ohe_DC,0.0
+customer_state_ohe_KY,0.0
+customer_state_ohe_KS,0.0
+customer_state_ohe_DE,0.0
+customer_state_ohe_WV,0.0
+customer_state_ohe_RI,0.0
+customer_state_ohe_OK,0.0
+customer_state_ohe_ND,0.0
+customer_state_ohe_AR,0.0
+customer_state_ohe_ID,0.0
+customer_state_ohe_MT,0.0
+customer_state_ohe_IA,0.0
+customer_state_ohe_AL,0.0
+customer_state_ohe___unknown,0.0
+department_name_ohe_Fan Shop,0.0
+department_name_ohe_Apparel,0.0
+department_name_ohe_Golf,0.0
+department_name_ohe_Footwear,0.0
+department_name_ohe_Outdoors,0.0
+department_name_ohe_Fitness,0.0
+department_name_ohe___unknown,0.0
+category_name_ohe_Cleats,0.0
+category_name_ohe_Men's Footwear,0.0
+customer_state_ohe_TN,0.0
+category_name_ohe_Indoor/Outdoor Games,0.0
+category_name_ohe_Fishing,0.0
+category_name_ohe_Water Sports,0.0
+category_name_ohe_Camping & Hiking,0.0
+category_name_ohe_Cardio Equipment,0.0
+category_name_ohe_Lacrosse,0.0
+payment_type_ohe_DEBIT,0.0
+product_price,0.0
+order_item_quantity,0.0
+order_item_discount,0.0
+order_item_discount_rate,0.0
+sales,0.0
+order_item_total,0.0
+store_latitude,0.0
+store_longitude,0.0
+order_n_items,0.0
+order_total_value,0.0
+order_n_distinct_categories,0.0
+order_month_of_year,0.0
+order_day_of_week,0.0
+payment_type_ohe_PAYMENT,0.0
+payment_type_ohe_CASH,0.0
+market_ohe_Pacific Asia,0.0
+market_ohe_Europe,0.0
+market_ohe_LATAM,0.0
+market_ohe_USCA,0.0
+market_ohe_Africa,0.0
+market_ohe___unknown,0.0
+order_region_ohe_Western Europe,0.0
+order_region_ohe_Central America,0.0
+order_region_ohe_Oceania,0.0
+order_region_ohe_West of USA,0.0
+order_region_ohe_Southeast Asia,0.0
+order_region_ohe_South America,0.0
+order_region_ohe_East of USA,0.0
+order_region_ohe_South Asia,0.0
+category_name_ohe_Women's Apparel,0.0

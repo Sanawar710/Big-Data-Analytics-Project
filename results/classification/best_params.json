@@ -1,0 +1,14 @@
+{
+  "logistic_regression": {
+    "regParam": 0.01,
+    "elasticNetParam": 0.5
+  },
+  "random_forest": {
+    "numTrees": 150,
+    "maxDepth": 10
+  },
+  "gbt": {
+    "maxIter": 50,
+    "maxDepth": 5
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "majority_class": {
+    "tn": 0,
+    "fp": 10939,
+    "fn": 0,
+    "tp": 13430
+  },
+  "shipping_mode_rule": {
+    "tn": 9637,
+    "fp": 1302,
+    "fn": 6117,
+    "tp": 7313
+  },
+  "logistic_regression": {
+    "tn": 9637,
+    "fp": 1302,
+    "fn": 5594,
+    "tp": 7836
+  },
+  "random_forest": {
+    "tn": 9601,
+    "fp": 1338,
+    "fn": 5376,
+    "tp": 8054
+  },
+  "gbt": {
+    "tn": 9303,
+    "fp": 1636,
+    "fn": 5191,
+    "tp": 8239
+  }
+}

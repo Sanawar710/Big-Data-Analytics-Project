@@ -1,0 +1,83 @@
+{
+  "rows_in": 180519,
+  "rows_out": 180519,
+  "fact_columns": [
+    "order_item_id",
+    "order_id",
+    "customer_id",
+    "product_id",
+    "payment_type",
+    "shipping_mode",
+    "scheduled_shipping_days",
+    "real_shipping_days",
+    "delivery_status",
+    "late_delivery_risk",
+    "order_status",
+    "customer_segment",
+    "customer_city",
+    "customer_state",
+    "customer_country",
+    "store_latitude",
+    "store_longitude",
+    "market",
+    "order_region",
+    "order_country",
+    "order_state",
+    "order_city",
+    "product_price",
+    "order_item_quantity",
+    "order_item_discount",
+    "order_item_discount_rate",
+    "sales",
+    "order_item_total",
+    "order_item_profit_ratio",
+    "order_profit",
+    "order_ts",
+    "shipping_ts",
+    "order_date",
+    "order_year",
+    "order_month"
+  ],
+  "dim_product_rows": 118,
+  "dim_product_columns": [
+    "product_id",
+    "product_name",
+    "category_id",
+    "category_name",
+    "department_id",
+    "department_name"
+  ],
+  "partition_columns": [
+    "order_year",
+    "order_month"
+  ],
+  "n_partitions": 37,
+  "dropped_columns": {
+    "Customer Email": "PII; constant 'XXXXXXXXX'",
+    "Customer Password": "PII; constant 'XXXXXXXXX'",
+    "Customer Fname": "PII",
+    "Customer Lname": "PII",
+    "Customer Street": "PII",
+    "Customer Zipcode": "PII (quasi-identifier)",
+    "Product Description": "100% null",
+    "Product Status": "constant 0",
+    "Order Zipcode": "86.2% null",
+    "Benefit per order": "exact copy of Order Profit Per Order",
+    "Sales per customer": "exact copy of Order Item Total",
+    "Order Item Product Price": "exact copy of Product Price",
+    "Order Customer Id": "exact copy of Customer Id",
+    "Order Item Cardprod Id": "exact copy of Product Card Id",
+    "Product Category Id": "exact copy of Category Id",
+    "Product Image": "1:1 with Product Name (URL)"
+  },
+  "outputs": {
+    "order_items": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\data\\processed\\order_items",
+    "dim_product": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\data\\processed\\dim_product"
+  },
+  "parquet_size_mb": {
+    "order_items": 8.11,
+    "dim_product": 0.01
+  },
+  "write_seconds": 13.1,
+  "total_seconds": 34.9
+}

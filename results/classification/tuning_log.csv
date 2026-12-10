@@ -1,0 +1,15 @@
+model,params,val_score,fit_seconds
+logistic_regression,"{""regParam"": 0.0, ""elasticNetParam"": 0.0}",0.7256714202923678,26.18
+logistic_regression,"{""regParam"": 0.0, ""elasticNetParam"": 0.5}",0.7256720003604493,18.45
+logistic_regression,"{""regParam"": 0.01, ""elasticNetParam"": 0.0}",0.725744544599457,12.25
+logistic_regression,"{""regParam"": 0.01, ""elasticNetParam"": 0.5}",0.7277533203653931,19.49
+logistic_regression,"{""regParam"": 0.1, ""elasticNetParam"": 0.0}",0.7239918142473708,7.4
+logistic_regression,"{""regParam"": 0.1, ""elasticNetParam"": 0.5}",0.7187157020297705,11.06
+random_forest,"{""numTrees"": 50, ""maxDepth"": 5}",0.7426620284310785,13.0
+random_forest,"{""numTrees"": 50, ""maxDepth"": 10}",0.7547347500195973,22.35
+random_forest,"{""numTrees"": 150, ""maxDepth"": 5}",0.7236566210658476,20.66
+random_forest,"{""numTrees"": 150, ""maxDepth"": 10}",0.7554539839998476,127.53
+gbt,"{""maxIter"": 50, ""maxDepth"": 3}",0.7503352867069929,64.68
+gbt,"{""maxIter"": 50, ""maxDepth"": 5}",0.7507714768872565,111.46
+gbt,"{""maxIter"": 100, ""maxDepth"": 3}",0.7500340085929688,157.42
+gbt,"{""maxIter"": 100, ""maxDepth"": 5}",0.7498963159829911,212.43

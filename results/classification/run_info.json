@@ -1,0 +1,216 @@
+{
+  "generated_at": "2026-12-08T23:36:36",
+  "environment": {
+    "python": "3.13.14",
+    "spark": "4.1.4",
+    "scala": "2.13.17",
+    "java": "17.0.12",
+    "hadoop_client": "3.4.2",
+    "master": "local[*]",
+    "default_parallelism": "8",
+    "shuffle_partitions": "16"
+  },
+  "seed": 42,
+  "shared_config": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\configs\\config.yaml",
+  "splits": {
+    "train_end": "2017-01-01",
+    "val_end": "2017-07-01",
+    "random_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "task_config": {
+    "features": {
+      "categorical": [
+        "shipping_mode",
+        "payment_type",
+        "customer_segment",
+        "market",
+        "order_region",
+        "order_country",
+        "customer_state",
+        "department_name",
+        "category_name"
+      ],
+      "numeric": [
+        "scheduled_shipping_days",
+        "product_price",
+        "order_item_quantity",
+        "order_item_discount",
+        "order_item_discount_rate",
+        "sales",
+        "order_item_total",
+        "store_latitude",
+        "store_longitude",
+        "order_n_items",
+        "order_total_value",
+        "order_n_distinct_categories",
+        "order_month_of_year",
+        "order_day_of_week",
+        "order_hour"
+      ]
+    },
+    "models": [
+      "logistic_regression",
+      "random_forest",
+      "gbt",
+      "lightgbm"
+    ],
+    "tuning_metric": "areaUnderROC",
+    "grids": {
+      "logistic_regression": {
+        "regParam": [
+          0.0,
+          0.01,
+          0.1
+        ],
+        "elasticNetParam": [
+          0.0,
+          0.5
+        ]
+      },
+      "random_forest": {
+        "numTrees": [
+          50,
+          150
+        ],
+        "maxDepth": [
+          5,
+          10
+        ]
+      },
+      "gbt": {
+        "maxIter": [
+          50,
+          100
+        ],
+        "maxDepth": [
+          3,
+          5
+        ]
+      },
+      "lightgbm": {
+        "numLeaves": [
+          15,
+          31
+        ],
+        "learningRate": [
+          0.05,
+          0.1
+        ]
+      }
+    },
+    "fixed_params": {
+      "logistic_regression": {
+        "maxIter": 100
+      },
+      "random_forest": {},
+      "gbt": {
+        "stepSize": 0.1
+      },
+      "lightgbm": {
+        "numIterations": 200,
+        "objective": "binary",
+        "verbosity": -1
+      }
+    },
+    "lightgbm_extra_params": {},
+    "run_leaky": true,
+    "leaky_run_columns": {
+      "categorical": [
+        "delivery_status",
+        "order_status"
+      ],
+      "numeric": [
+        "real_shipping_days"
+      ]
+    },
+    "run_profit_ablation": true,
+    "ablation_profit_columns": [
+      "order_item_profit_ratio",
+      "order_profit"
+    ],
+    "run_random_split": true,
+    "save_models": false
+  },
+  "models": [
+    "logistic_regression",
+    "random_forest",
+    "gbt"
+  ],
+  "time_split": {
+    "train": {
+      "rows": 125200,
+      "orders": 41763,
+      "late_rate": 0.5497,
+      "from": "2015-01-01",
+      "to": "2016-12-31",
+      "markets": {
+        "Africa": 10356,
+        "Europe": 28786,
+        "LATAM": 25775,
+        "Pacific Asia": 34602,
+        "USCA": 25681
+      }
+    },
+    "val": {
+      "rows": 30950,
+      "orders": 10319,
+      "late_rate": 0.5405,
+      "from": "2017-01-01",
+      "to": "2017-06-30",
+      "markets": {
+        "Africa": 1258,
+        "Europe": 2717,
+        "LATAM": 25819,
+        "Pacific Asia": 1038,
+        "USCA": 118
+      }
+    },
+    "test": {
+      "rows": 24369,
+      "orders": 13670,
+      "late_rate": 0.5511,
+      "from": "2017-07-01",
+      "to": "2018-01-31",
+      "markets": {
+        "Europe": 18749,
+        "Pacific Asia": 5620
+      }
+    }
+  },
+  "max_bins": 166,
+  "feature_spec": {
+    "categorical": [
+      "shipping_mode",
+      "payment_type",
+      "customer_segment",
+      "market",
+      "order_region",
+      "order_country",
+      "customer_state",
+      "department_name",
+      "category_name"
+    ],
+    "numeric": [
+      "scheduled_shipping_days",
+      "product_price",
+      "order_item_quantity",
+      "order_item_discount",
+      "order_item_discount_rate",
+      "sales",
+      "order_item_total",
+      "store_latitude",
+      "store_longitude",
+      "order_n_items",
+      "order_total_value",
+      "order_n_distinct_categories",
+      "order_month_of_year",
+      "order_day_of_week",
+      "order_hour"
+    ]
+  },
+  "runtime_seconds": 2209.9
+}

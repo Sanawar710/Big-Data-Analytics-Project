@@ -1,0 +1,44 @@
+{
+  "train": {
+    "rows": 126221,
+    "orders": 46026,
+    "late_rate": 0.5475,
+    "from": "2015-01-01",
+    "to": "2018-01-31",
+    "markets": {
+      "Africa": 8185,
+      "Europe": 35206,
+      "LATAM": 36068,
+      "Pacific Asia": 28590,
+      "USCA": 18172
+    }
+  },
+  "val": {
+    "rows": 26925,
+    "orders": 9862,
+    "late_rate": 0.5521,
+    "from": "2015-01-01",
+    "to": "2018-01-31",
+    "markets": {
+      "Africa": 1650,
+      "Europe": 7406,
+      "LATAM": 7686,
+      "Pacific Asia": 6365,
+      "USCA": 3818
+    }
+  },
+  "test": {
+    "rows": 27373,
+    "orders": 9864,
+    "late_rate": 0.5481,
+    "from": "2015-01-01",
+    "to": "2018-01-31",
+    "markets": {
+      "Africa": 1779,
+      "Europe": 7640,
+      "LATAM": 7840,
+      "Pacific Asia": 6305,
+      "USCA": 3809
+    }
+  }
+}

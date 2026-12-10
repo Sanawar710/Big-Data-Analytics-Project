@@ -33,9 +33,11 @@ def metric_bars(df: pd.DataFrame, metrics: Sequence[str], title: str, path: str 
         ax.bar_label(bars, fmt="%.3f", fontsize=6, rotation=90, padding=2)
     ax.set_xticks(x)
     ax.set_xticklabels(df[name_col], rotation=20, ha="right", fontsize=8)
-    ax.set_ylim(0, 1.12)
+    # Long metric names do not fit on one legend row: use two rows and leave headroom for them.
+    one_row = sum(len(m) for m in metrics) <= 40
+    ax.set_ylim(0, 1.12 if one_row else 1.3)
     ax.set_title(title)
-    ax.legend(ncol=len(metrics), fontsize=8, loc="upper left")
+    ax.legend(ncol=len(metrics) if one_row else 2, fontsize=8, loc="upper left")
     _save(fig, path)
 
 
@@ -68,7 +70,7 @@ def feature_importance(df: pd.DataFrame, title: str, path: str | Path, top_n: in
 
 def confusion_matrices(cms: Mapping[str, dict], path: str | Path, labels: Sequence[str] = ("0", "1")) -> None:
     n = len(cms)
-    cols = min(n, 4)
+    cols = n if n <= 5 else int(np.ceil(n / 2))  # one row up to 5 models, else two rows
     rows = int(np.ceil(n / cols))
     fig, axes = plt.subplots(rows, cols, figsize=(3.2 * cols, 3.0 * rows), squeeze=False)
     for ax, (name, cm) in zip(axes.flat, cms.items()):

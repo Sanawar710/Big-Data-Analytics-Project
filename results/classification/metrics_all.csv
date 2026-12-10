@@ -1,0 +1,13 @@
+split,model,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,n,positive_rate,kind,train_seconds,tuning_seconds,val_score,best_params,note
+time,majority_class,0.5511,0.5511,1.0,0.7106,0.5,0.5511,0,10939,0,13430,24369,0.5511,reference,,,,,
+time,shipping_mode_rule,0.6956,0.8489,0.5445,0.6635,0.7341,0.8187,9637,1302,6117,7313,24369,0.5511,reference,,,,,
+time,logistic_regression,0.717,0.8575,0.5835,0.6944,0.7523,0.8225,9637,1302,5594,7836,24369,0.5511,model,62.9,112.6,0.7278,"{""regParam"": 0.01, ""elasticNetParam"": 0.5}",
+time,random_forest,0.7245,0.8575,0.5997,0.7058,0.7826,0.8428,9601,1338,5376,8054,24369,0.5511,model,174.0,211.2,0.7555,"{""numTrees"": 150, ""maxDepth"": 10}",
+time,gbt,0.7198,0.8343,0.6135,0.7071,0.7752,0.8389,9303,1636,5191,8239,24369,0.5511,model,208.7,562.1,0.7508,"{""maxIter"": 50, ""maxDepth"": 5}",
+time,gbt_LEAKY_do_not_compare,1.0,1.0,1.0,1.0,1.0,1.0,10939,0,0,13430,24369,0.5511,diagnostic,100.0,,,"{""maxIter"": 50, ""maxDepth"": 5}",includes target-leaking columns; shows metric inflation
+time,gbt_plus_profit_columns,0.7187,0.8316,0.6138,0.7063,0.7761,0.8385,9270,1669,5186,8244,24369,0.5511,diagnostic,170.7,,,"{""maxIter"": 50, ""maxDepth"": 5}",ablation: are profit columns informative/leaky?
+random,majority_class,0.5481,0.5481,1.0,0.7081,0.5,0.5481,0,12369,0,15004,27373,0.5481,reference,,,,,
+random,shipping_mode_rule,0.6884,0.847,0.5266,0.6494,0.7227,0.8174,10942,1427,7103,7901,27373,0.5481,reference,,,,,
+random,logistic_regression,0.7001,0.8401,0.5595,0.6716,0.7406,0.8149,10771,1598,6610,8394,27373,0.5481,model,70.0,,,"{""regParam"": 0.01, ""elasticNetParam"": 0.5}",params reused from time-split tuning
+random,random_forest,0.712,0.8557,0.5708,0.6848,0.7629,0.8308,10925,1444,6440,8564,27373,0.5481,model,166.2,,,"{""numTrees"": 150, ""maxDepth"": 10}",params reused from time-split tuning
+random,gbt,0.7059,0.8283,0.5847,0.6855,0.7609,0.8245,10550,1819,6231,8773,27373,0.5481,model,214.7,,,"{""maxIter"": 50, ""maxDepth"": 5}",params reused from time-split tuning
