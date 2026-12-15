@@ -1,0 +1,139 @@
+{
+  "generated_at": "2026-12-10T18:24:48",
+  "environment": {
+    "python": "3.13.14",
+    "spark": "4.1.4",
+    "scala": "2.13.17",
+    "java": "17.0.12",
+    "hadoop_client": "3.4.2",
+    "master": "local[*]",
+    "default_parallelism": "8",
+    "shuffle_partitions": "16"
+  },
+  "seed": 42,
+  "shared_config": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\configs\\config.yaml",
+  "splits": {
+    "train_end": "2017-01-01",
+    "val_end": "2017-07-01",
+    "random_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "task_config": {
+    "label_status": "SUSPECTED_FRAUD",
+    "populations": [
+      "all_orders",
+      "transfer_only"
+    ],
+    "features": {
+      "categorical": [
+        "payment_type",
+        "shipping_mode",
+        "customer_segment",
+        "market",
+        "order_region",
+        "order_country",
+        "customer_state"
+      ],
+      "numeric": [
+        "scheduled_shipping_days",
+        "n_items",
+        "total_quantity",
+        "n_distinct_products",
+        "n_distinct_departments",
+        "order_sales",
+        "order_discount",
+        "avg_discount_rate",
+        "max_product_price",
+        "store_latitude",
+        "store_longitude",
+        "order_month_of_year",
+        "order_day_of_week",
+        "order_hour",
+        "customer_prior_orders",
+        "days_since_prev_order"
+      ]
+    },
+    "split_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ],
+    "models": [
+      "logistic_regression",
+      "random_forest",
+      "gbt"
+    ],
+    "strategies": [
+      "class_weight",
+      "undersample"
+    ],
+    "undersample_neg_to_pos_ratio": 3,
+    "grids": {
+      "logistic_regression": {
+        "regParam": [
+          0.0,
+          0.01
+        ]
+      },
+      "random_forest": {
+        "maxDepth": [
+          6,
+          10
+        ]
+      },
+      "gbt": {
+        "maxDepth": [
+          3,
+          5
+        ]
+      }
+    },
+    "fixed_params": {
+      "logistic_regression": {
+        "maxIter": 100
+      },
+      "random_forest": {
+        "numTrees": 100
+      },
+      "gbt": {
+        "maxIter": 60,
+        "stepSize": 0.1
+      }
+    },
+    "unsupervised_features": {
+      "categorical": [
+        "payment_type",
+        "shipping_mode",
+        "customer_segment",
+        "market"
+      ],
+      "numeric": [
+        "n_items",
+        "total_quantity",
+        "order_sales",
+        "order_discount",
+        "avg_discount_rate",
+        "max_product_price",
+        "order_hour",
+        "customer_prior_orders",
+        "days_since_prev_order"
+      ]
+    },
+    "unsupervised": {
+      "kmeans_distance": {
+        "enabled": true,
+        "k": 8
+      },
+      "isolation_forest": {
+        "enabled": false,
+        "numEstimators": 100,
+        "maxSamples": 256,
+        "contamination": 0.0226
+      }
+    }
+  },
+  "runtime_seconds": 2637.7
+}

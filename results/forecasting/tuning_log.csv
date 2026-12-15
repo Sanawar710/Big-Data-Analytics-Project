@@ -1,0 +1,10 @@
+model,params,val_score,fit_seconds
+gbt,"{""maxDepth"": 2, ""maxIter"": 50}",41.000162604721915,47.87
+gbt,"{""maxDepth"": 2, ""maxIter"": 100}",42.0565321544494,72.39
+gbt,"{""maxDepth"": 3, ""maxIter"": 50}",42.45343151573134,43.64
+gbt,"{""maxDepth"": 3, ""maxIter"": 100}",43.63359581266734,105.83
+random_forest,"{""maxDepth"": 4}",39.639475408747636,6.68
+random_forest,"{""maxDepth"": 6}",39.278440755888795,10.69
+glr,"{""regParam"": 0.0}",40.67620374212356,5.6
+glr,"{""regParam"": 0.1}",40.325706880524685,0.96
+glr,"{""regParam"": 1.0}",39.9957894337541,0.67

@@ -1,0 +1,111 @@
+{
+  "generated_at": "2026-12-10T09:46:04",
+  "environment": {
+    "python": "3.13.14",
+    "spark": "4.1.4",
+    "scala": "2.13.17",
+    "java": "17.0.12",
+    "hadoop_client": "3.4.2",
+    "master": "local[*]",
+    "default_parallelism": "8",
+    "shuffle_partitions": "16"
+  },
+  "seed": 42,
+  "shared_config": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\configs\\config.yaml",
+  "splits": {
+    "train_end": "2017-01-01",
+    "val_end": "2017-07-01",
+    "random_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "task_config": {
+    "group_col": "department_name",
+    "min_week_coverage": 0.95,
+    "drop_edge_weeks": true,
+    "lags": [
+      1,
+      2,
+      3,
+      4,
+      52
+    ],
+    "rolling_windows": [
+      4,
+      12
+    ],
+    "test_start": "2017-04-01",
+    "validation_weeks": 13,
+    "models": [
+      "gbt",
+      "random_forest",
+      "glr"
+    ],
+    "grids": {
+      "gbt": {
+        "maxDepth": [
+          2,
+          3
+        ],
+        "maxIter": [
+          50,
+          100
+        ]
+      },
+      "random_forest": {
+        "maxDepth": [
+          4,
+          6
+        ]
+      },
+      "glr": {
+        "regParam": [
+          0.0,
+          0.1,
+          1.0
+        ]
+      }
+    },
+    "fixed_params": {
+      "gbt": {
+        "stepSize": 0.05
+      },
+      "random_forest": {
+        "numTrees": 200
+      },
+      "glr": {
+        "family": "gaussian",
+        "link": "identity",
+        "maxIter": 50
+      }
+    }
+  },
+  "sizes": {
+    "train": 312,
+    "val": 78,
+    "train_all": 390,
+    "test": 150
+  },
+  "series_info": {
+    "n_weeks_in_grid": 142,
+    "groups_kept": [
+      "Apparel",
+      "Fan Shop",
+      "Fitness",
+      "Footwear",
+      "Golf",
+      "Outdoors"
+    ],
+    "coverage": {
+      "Golf": 1.0,
+      "Fan Shop": 1.0,
+      "Fitness": 1.0,
+      "Outdoors": 1.0,
+      "Apparel": 1.0,
+      "Footwear": 1.0
+    }
+  },
+  "runtime_seconds": 445.5
+}

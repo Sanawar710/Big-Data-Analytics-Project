@@ -1,0 +1,51 @@
+antecedent,consequent,support,confidence,lift
+Electronics,Camping & Hiking,0.011,0.2061,0.9622
+Cardio Equipment,Indoor/Outdoor Games,0.0544,0.2753,0.9511
+Indoor/Outdoor Games,Cardio Equipment,0.0544,0.188,0.9511
+Electronics,Indoor/Outdoor Games,0.0146,0.2738,0.9456
+Cleats,Indoor/Outdoor Games,0.0969,0.2729,0.9428
+Indoor/Outdoor Games,Cleats,0.0969,0.3346,0.9428
+Electronics,Women's Apparel,0.0156,0.2927,0.9408
+Water Sports,Camping & Hiking,0.0483,0.2015,0.9406
+Camping & Hiking,Water Sports,0.0483,0.2253,0.9406
+Cleats,Camping & Hiking,0.0715,0.2015,0.9404
+Camping & Hiking,Cleats,0.0715,0.3338,0.9404
+Men's Footwear,Fishing,0.081,0.2476,0.9375
+Fishing,Men's Footwear,0.081,0.3066,0.9375
+Men's Footwear,Shop By Sport,0.0541,0.1655,0.937
+Shop By Sport,Men's Footwear,0.0541,0.3064,0.937
+Women's Apparel,Water Sports,0.0696,0.2236,0.9336
+Water Sports,Women's Apparel,0.0696,0.2905,0.9336
+Men's Footwear,Women's Apparel,0.0948,0.2898,0.9314
+Women's Apparel,Men's Footwear,0.0948,0.3046,0.9314
+Women's Apparel,Cleats,0.1027,0.3301,0.9301
+Cleats,Women's Apparel,0.1027,0.2894,0.9301
+Men's Footwear,Camping & Hiking,0.065,0.1988,0.9281
+Camping & Hiking,Men's Footwear,0.065,0.3035,0.9281
+Cleats,Fishing,0.0869,0.2449,0.9273
+Fishing,Cleats,0.0869,0.3292,0.9273
+Cleats,Shop By Sport,0.0581,0.1637,0.927
+Shop By Sport,Cleats,0.0581,0.329,0.927
+Women's Apparel,Fishing,0.0762,0.2448,0.9267
+Fishing,Women's Apparel,0.0762,0.2884,0.9267
+Indoor/Outdoor Games,Women's Apparel,0.0835,0.2883,0.9266
+Women's Apparel,Indoor/Outdoor Games,0.0835,0.2683,0.9266
+Men's Footwear,Cleats,0.1075,0.3288,0.9263
+Cleats,Men's Footwear,0.1075,0.3029,0.9263
+Electronics,Water Sports,0.0118,0.2218,0.9261
+Water Sports,Fishing,0.0584,0.2437,0.9225
+Fishing,Water Sports,0.0584,0.221,0.9225
+Indoor/Outdoor Games,Shop By Sport,0.0471,0.1627,0.9216
+Shop By Sport,Indoor/Outdoor Games,0.0471,0.2668,0.9216
+Electronics,Men's Footwear,0.0161,0.3012,0.9211
+Camping & Hiking,Shop By Sport,0.0348,0.1624,0.9196
+Shop By Sport,Camping & Hiking,0.0348,0.197,0.9196
+Water Sports,Men's Footwear,0.072,0.3007,0.9194
+Men's Footwear,Water Sports,0.072,0.2202,0.9194
+Cardio Equipment,Fishing,0.048,0.2428,0.9192
+Fishing,Cardio Equipment,0.048,0.1817,0.9192
+Camping & Hiking + Indoor/Outdoor Games,Cleats,0.0184,0.3261,0.9188
+Cardio Equipment,Shop By Sport,0.0321,0.1622,0.9188
+Shop By Sport,Cardio Equipment,0.0321,0.1816,0.9188
+Indoor/Outdoor Games,Men's Footwear,0.0869,0.3002,0.9181
+Men's Footwear,Indoor/Outdoor Games,0.0869,0.2658,0.9181

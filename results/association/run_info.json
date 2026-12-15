@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-10T09:31:39",
+  "environment": {
+    "python": "3.13.14",
+    "spark": "4.1.4",
+    "scala": "2.13.17",
+    "java": "17.0.12",
+    "hadoop_client": "3.4.2",
+    "master": "local[*]",
+    "default_parallelism": "8",
+    "shuffle_partitions": "16"
+  },
+  "seed": 42,
+  "shared_config": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\configs\\config.yaml",
+  "splits": {
+    "train_end": "2017-01-01",
+    "val_end": "2017-07-01",
+    "random_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "task_config": {
+    "pre_break_only": true,
+    "levels": {
+      "product": {
+        "item_col": "product_name",
+        "min_support": 0.01,
+        "min_confidence": 0.1
+      },
+      "category": {
+        "item_col": "category_name",
+        "min_support": 0.01,
+        "min_confidence": 0.1
+      }
+    },
+    "top_n_rules": 50
+  },
+  "levels": {
+    "product": {
+      "item_col": "product_name",
+      "min_support": 0.01,
+      "min_confidence": 0.1,
+      "baskets": 57349,
+      "baskets_with_2plus_items": 44517,
+      "frequent_itemsets": 108,
+      "frequent_itemsets_size_ge_2": 99,
+      "rules": 261,
+      "max_lift": 0.954,
+      "min_lift": 0.7535,
+      "rules_lift_gt_1": 0,
+      "max_confidence": 0.3342,
+      "fit_seconds": 5.2
+    },
+    "category": {
+      "item_col": "category_name",
+      "min_support": 0.01,
+      "min_confidence": 0.1,
+      "baskets": 57349,
+      "baskets_with_2plus_items": 44502,
+      "frequent_itemsets": 123,
+      "frequent_itemsets_size_ge_2": 106,
+      "rules": 268,
+      "max_lift": 0.9622,
+      "min_lift": 0.7564,
+      "rules_lift_gt_1": 0,
+      "max_confidence": 0.3346,
+      "fit_seconds": 1.8
+    }
+  },
+  "runtime_seconds": 38.3
+}

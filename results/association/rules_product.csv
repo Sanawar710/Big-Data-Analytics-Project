@@ -1,0 +1,51 @@
+antecedent,consequent,support,confidence,lift
+O'Brien Men's Neoprene Life Vest,Nike Men's Free 5.0+ Running Shoe,0.0533,0.1842,0.954
+Nike Men's Free 5.0+ Running Shoe,O'Brien Men's Neoprene Life Vest,0.0533,0.2762,0.954
+Perfect Fitness Perfect Rip Deck,O'Brien Men's Neoprene Life Vest,0.0968,0.273,0.9428
+O'Brien Men's Neoprene Life Vest,Perfect Fitness Perfect Rip Deck,0.0968,0.3342,0.9428
+Nike Men's CJ Elite 2 TD Football Cleat,Under Armour Girls' Toddler Spine Surge Runni,0.0527,0.1612,0.9421
+Under Armour Girls' Toddler Spine Surge Runni,Nike Men's CJ Elite 2 TD Football Cleat,0.0527,0.3081,0.9421
+Pelican Sunstream 100 Kayak,Diamondback Women's Serene Classic Comfort Bi,0.0482,0.2015,0.9407
+Diamondback Women's Serene Classic Comfort Bi,Pelican Sunstream 100 Kayak,0.0482,0.2248,0.9407
+Perfect Fitness Perfect Rip Deck,Diamondback Women's Serene Classic Comfort Bi,0.0714,0.2014,0.94
+Diamondback Women's Serene Classic Comfort Bi,Perfect Fitness Perfect Rip Deck,0.0714,0.3332,0.94
+Nike Men's CJ Elite 2 TD Football Cleat,Field & Stream Sportsman 16 Gun Fire Safe,0.081,0.2476,0.9375
+Field & Stream Sportsman 16 Gun Fire Safe,Nike Men's CJ Elite 2 TD Football Cleat,0.081,0.3066,0.9375
+Nike Men's Dri-FIT Victory Golf Polo,Pelican Sunstream 100 Kayak,0.0694,0.2232,0.9338
+Pelican Sunstream 100 Kayak,Nike Men's Dri-FIT Victory Golf Polo,0.0694,0.2906,0.9338
+Nike Men's Dri-FIT Victory Golf Polo,Nike Men's CJ Elite 2 TD Football Cleat,0.0948,0.3046,0.9314
+Nike Men's CJ Elite 2 TD Football Cleat,Nike Men's Dri-FIT Victory Golf Polo,0.0948,0.2898,0.9314
+Nike Men's Dri-FIT Victory Golf Polo,Perfect Fitness Perfect Rip Deck,0.1026,0.3296,0.9299
+Perfect Fitness Perfect Rip Deck,Nike Men's Dri-FIT Victory Golf Polo,0.1026,0.2893,0.9299
+Under Armour Girls' Toddler Spine Surge Runni,Perfect Fitness Perfect Rip Deck,0.0564,0.3293,0.9289
+Perfect Fitness Perfect Rip Deck,Under Armour Girls' Toddler Spine Surge Runni,0.0564,0.159,0.9289
+Diamondback Women's Serene Classic Comfort Bi,Nike Men's CJ Elite 2 TD Football Cleat,0.065,0.3035,0.9281
+Nike Men's CJ Elite 2 TD Football Cleat,Diamondback Women's Serene Classic Comfort Bi,0.065,0.1988,0.9281
+Nike Men's Dri-FIT Victory Golf Polo,Field & Stream Sportsman 16 Gun Fire Safe,0.0762,0.2448,0.9267
+Field & Stream Sportsman 16 Gun Fire Safe,Nike Men's Dri-FIT Victory Golf Polo,0.0762,0.2884,0.9267
+Perfect Fitness Perfect Rip Deck,Field & Stream Sportsman 16 Gun Fire Safe,0.0868,0.2448,0.9267
+Field & Stream Sportsman 16 Gun Fire Safe,Perfect Fitness Perfect Rip Deck,0.0868,0.3285,0.9267
+O'Brien Men's Neoprene Life Vest,Nike Men's Dri-FIT Victory Golf Polo,0.0835,0.2883,0.9266
+Nike Men's Dri-FIT Victory Golf Polo,O'Brien Men's Neoprene Life Vest,0.0835,0.2683,0.9266
+Perfect Fitness Perfect Rip Deck,Nike Men's CJ Elite 2 TD Football Cleat,0.1073,0.3028,0.9259
+Nike Men's CJ Elite 2 TD Football Cleat,Perfect Fitness Perfect Rip Deck,0.1073,0.3282,0.9259
+Nike Men's Free 5.0+ Running Shoe,Under Armour Girls' Toddler Spine Surge Runni,0.0305,0.1581,0.924
+Under Armour Girls' Toddler Spine Surge Runni,Nike Men's Free 5.0+ Running Shoe,0.0305,0.1784,0.924
+Pelican Sunstream 100 Kayak,Field & Stream Sportsman 16 Gun Fire Safe,0.0582,0.2434,0.9215
+Field & Stream Sportsman 16 Gun Fire Safe,Pelican Sunstream 100 Kayak,0.0582,0.2202,0.9215
+Field & Stream Sportsman 16 Gun Fire Safe,Nike Men's Free 5.0+ Running Shoe,0.0469,0.1777,0.9205
+Nike Men's Free 5.0+ Running Shoe,Field & Stream Sportsman 16 Gun Fire Safe,0.0469,0.2431,0.9205
+Diamondback Women's Serene Classic Comfort Bi + O'Brien Men's Neoprene Life Vest,Perfect Fitness Perfect Rip Deck,0.0184,0.3258,0.9192
+Pelican Sunstream 100 Kayak,Nike Men's CJ Elite 2 TD Football Cleat,0.0718,0.3005,0.9191
+Nike Men's CJ Elite 2 TD Football Cleat,Pelican Sunstream 100 Kayak,0.0718,0.2196,0.9191
+O'Brien Men's Neoprene Life Vest,Under Armour Girls' Toddler Spine Surge Runni,0.0455,0.1573,0.9188
+Under Armour Girls' Toddler Spine Surge Runni,O'Brien Men's Neoprene Life Vest,0.0455,0.266,0.9188
+O'Brien Men's Neoprene Life Vest,Nike Men's CJ Elite 2 TD Football Cleat,0.0869,0.3002,0.9181
+Nike Men's CJ Elite 2 TD Football Cleat,O'Brien Men's Neoprene Life Vest,0.0869,0.2658,0.9181
+Nike Men's Dri-FIT Victory Golf Polo,Diamondback Women's Serene Classic Comfort Bi,0.0611,0.1964,0.9169
+Diamondback Women's Serene Classic Comfort Bi,Nike Men's Dri-FIT Victory Golf Polo,0.0611,0.2853,0.9169
+Nike Men's CJ Elite 2 TD Football Cleat,Nike Men's Free 5.0+ Running Shoe,0.0578,0.1768,0.9158
+Nike Men's Free 5.0+ Running Shoe,Nike Men's CJ Elite 2 TD Football Cleat,0.0578,0.2995,0.9158
+Nike Men's Free 5.0+ Running Shoe,Perfect Fitness Perfect Rip Deck,0.0627,0.3245,0.9155
+Perfect Fitness Perfect Rip Deck,Nike Men's Free 5.0+ Running Shoe,0.0627,0.1767,0.9155
+Under Armour Girls' Toddler Spine Surge Runni,Diamondback Women's Serene Classic Comfort Bi,0.0335,0.196,0.9149

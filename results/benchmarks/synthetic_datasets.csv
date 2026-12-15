@@ -1,0 +1,4 @@
+scale,path,size_mb,synthetic,rows,write_seconds
+1,C:\Users\ORACLE\Repositories\Big-Data-Analytics-Project\data\processed\order_items,8.1,False,,
+5,C:\Users\ORACLE\Repositories\Big-Data-Analytics-Project\data\processed\synthetic\x5,50.7,True,902595.0,20.6
+10,C:\Users\ORACLE\Repositories\Big-Data-Analytics-Project\data\processed\synthetic\x10,92.6,True,1805190.0,19.2

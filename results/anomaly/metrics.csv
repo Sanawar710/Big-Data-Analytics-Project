@@ -1,0 +1,18 @@
+population,model,threshold_from_val,val_f1,accuracy,precision,recall,f1,roc_auc,pr_auc,tn,fp,fn,tp,n,positive_rate,kind,train_seconds,best_params
+all_orders,prior_constant,0.02,0.0442,0.0227,0.0227,1.0,0.0444,0.5,0.0227,0,9640,0,224,9864,0.0227,reference,,
+all_orders,payment_type_rate_rule,0.08,0.1497,0.7459,0.0821,1.0,0.1517,0.87,0.0821,7134,2506,0,224,9864,0.0227,reference,,
+all_orders,logistic_regression[class_weight],0.765,0.155,0.8249,0.086,0.6964,0.153,0.8744,0.0929,7981,1659,68,156,9864,0.0227,supervised,52.3,"{""regParam"": 0.0}"
+all_orders,logistic_regression[undersample],0.45,0.1501,0.778,0.0824,0.8661,0.1505,0.8769,0.0901,7480,2160,30,194,9864,0.0227,supervised,27.2,"{""regParam"": 0.01}"
+all_orders,random_forest[class_weight],0.515,0.1575,0.8017,0.0829,0.7679,0.1496,0.8747,0.0919,7736,1904,52,172,9864,0.0227,supervised,34.3,"{""maxDepth"": 10}"
+all_orders,random_forest[undersample],0.325,0.1512,0.7498,0.082,0.9821,0.1513,0.8701,0.0826,7176,2464,4,220,9864,0.0227,supervised,19.9,"{""maxDepth"": 10}"
+all_orders,gbt[class_weight],0.775,0.1556,0.8444,0.0838,0.5893,0.1467,0.8735,0.0887,8197,1443,92,132,9864,0.0227,supervised,111.5,"{""maxDepth"": 3}"
+all_orders,gbt[undersample],0.365,0.1536,0.7795,0.0761,0.7812,0.1386,0.8657,0.0799,7514,2126,49,175,9864,0.0227,supervised,150.7,"{""maxDepth"": 5}"
+all_orders,kmeans_distance,0.21,0.0483,0.7688,0.0165,0.1562,0.0298,0.4707,0.0205,7548,2092,189,35,9864,0.0227,unsupervised,,
+transfer_only,prior_constant,0.08,0.152,0.0826,0.0826,1.0,0.1525,0.5,0.0826,0,2489,0,224,2713,0.0826,reference,,
+transfer_only,logistic_regression[class_weight],0.41,0.1559,0.2248,0.0837,0.8438,0.1524,0.5298,0.0963,421,2068,35,189,2713,0.0826,supervised,57.9,"{""regParam"": 0.0}"
+transfer_only,logistic_regression[undersample],0.17,0.153,0.195,0.0844,0.8884,0.1541,0.5392,0.1007,330,2159,25,199,2713,0.0826,supervised,34.9,"{""regParam"": 0.0}"
+transfer_only,random_forest[class_weight],0.275,0.1548,0.2411,0.0831,0.817,0.1509,0.5149,0.095,471,2018,41,183,2713,0.0826,supervised,25.4,"{""maxDepth"": 10}"
+transfer_only,random_forest[undersample],0.24,0.1557,0.2835,0.0813,0.7455,0.1466,0.5078,0.0827,602,1887,57,167,2713,0.0826,supervised,9.5,"{""maxDepth"": 6}"
+transfer_only,gbt[class_weight],0.375,0.1629,0.4032,0.0831,0.6205,0.1465,0.505,0.0859,955,1534,85,139,2713,0.0826,supervised,95.0,"{""maxDepth"": 3}"
+transfer_only,gbt[undersample],0.045,0.1534,0.0918,0.083,0.9955,0.1533,0.5113,0.0866,26,2463,1,223,2713,0.0826,supervised,87.9,"{""maxDepth"": 3}"
+transfer_only,kmeans_distance,0.02,0.1521,0.0844,0.0827,1.0,0.1528,0.4882,0.0793,5,2484,0,224,2713,0.0826,unsupervised,,

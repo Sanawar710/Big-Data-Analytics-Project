@@ -1,0 +1,51 @@
+itemset,size,freq,support
+Men's Footwear + Cleats,2,6166,0.1075
+Women's Apparel + Cleats,2,5891,0.1027
+Indoor/Outdoor Games + Cleats,2,5556,0.0969
+Women's Apparel + Men's Footwear,2,5435,0.0948
+Fishing + Cleats,2,4986,0.0869
+Indoor/Outdoor Games + Men's Footwear,2,4985,0.0869
+Indoor/Outdoor Games + Women's Apparel,2,4787,0.0835
+Fishing + Men's Footwear,2,4644,0.081
+Water Sports + Cleats,2,4409,0.0769
+Fishing + Women's Apparel,2,4368,0.0762
+Water Sports + Men's Footwear,2,4130,0.072
+Camping & Hiking + Cleats,2,4101,0.0715
+Water Sports + Women's Apparel,2,3990,0.0696
+Fishing + Indoor/Outdoor Games,2,3938,0.0687
+Camping & Hiking + Men's Footwear,2,3729,0.065
+Cardio Equipment + Cleats,2,3687,0.0643
+Water Sports + Indoor/Outdoor Games,2,3634,0.0634
+Camping & Hiking + Women's Apparel,2,3505,0.0611
+Cardio Equipment + Men's Footwear,2,3396,0.0592
+Water Sports + Fishing,2,3347,0.0584
+Shop By Sport + Cleats,2,3332,0.0581
+Camping & Hiking + Indoor/Outdoor Games,2,3241,0.0565
+Cardio Equipment + Women's Apparel,2,3204,0.0559
+Cardio Equipment + Indoor/Outdoor Games,2,3121,0.0544
+Shop By Sport + Men's Footwear,2,3103,0.0541
+Camping & Hiking + Fishing,2,2910,0.0507
+Shop By Sport + Women's Apparel,2,2821,0.0492
+Camping & Hiking + Water Sports,2,2768,0.0483
+Cardio Equipment + Fishing,2,2752,0.048
+Shop By Sport + Indoor/Outdoor Games,2,2702,0.0471
+Cardio Equipment + Water Sports,2,2427,0.0423
+Shop By Sport + Fishing,2,2392,0.0417
+Shop By Sport + Water Sports,2,2194,0.0383
+Cardio Equipment + Camping & Hiking,2,2181,0.038
+Shop By Sport + Camping & Hiking,2,1995,0.0348
+Shop By Sport + Cardio Equipment,2,1839,0.0321
+Women's Apparel + Men's Footwear + Cleats,3,1677,0.0292
+Indoor/Outdoor Games + Men's Footwear + Cleats,3,1530,0.0267
+Indoor/Outdoor Games + Women's Apparel + Cleats,3,1518,0.0265
+Fishing + Men's Footwear + Cleats,3,1442,0.0251
+Indoor/Outdoor Games + Women's Apparel + Men's Footwear,3,1330,0.0232
+Fishing + Women's Apparel + Cleats,3,1322,0.0231
+Fishing + Women's Apparel + Men's Footwear,3,1245,0.0217
+Water Sports + Men's Footwear + Cleats,3,1215,0.0212
+Fishing + Indoor/Outdoor Games + Cleats,3,1185,0.0207
+Camping & Hiking + Men's Footwear + Cleats,3,1159,0.0202
+Water Sports + Women's Apparel + Cleats,3,1157,0.0202
+Water Sports + Indoor/Outdoor Games + Cleats,3,1128,0.0197
+Water Sports + Women's Apparel + Men's Footwear,3,1123,0.0196
+Camping & Hiking + Women's Apparel + Cleats,3,1093,0.0191

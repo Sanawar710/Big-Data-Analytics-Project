@@ -1,0 +1,25 @@
+model,params,val_score,fit_seconds,population,strategy
+all_orders:logistic_regression:class_weight,"{""regParam"": 0.0}",0.08326452472882177,43.55,all_orders,class_weight
+all_orders:logistic_regression:class_weight,"{""regParam"": 0.01}",0.08326382804351812,17.99,all_orders,class_weight
+all_orders:logistic_regression:undersample,"{""regParam"": 0.0}",0.07173847956677591,62.78,all_orders,undersample
+all_orders:logistic_regression:undersample,"{""regParam"": 0.01}",0.07424007290857422,27.93,all_orders,undersample
+all_orders:random_forest:class_weight,"{""maxDepth"": 6}",0.08062425288117342,20.46,all_orders,class_weight
+all_orders:random_forest:class_weight,"{""maxDepth"": 10}",0.08163872616969442,33.5,all_orders,class_weight
+all_orders:random_forest:undersample,"{""maxDepth"": 6}",0.0756553713997564,11.28,all_orders,undersample
+all_orders:random_forest:undersample,"{""maxDepth"": 10}",0.08194929381328685,17.32,all_orders,undersample
+all_orders:gbt:class_weight,"{""maxDepth"": 3}",0.08136324056571818,104.61,all_orders,class_weight
+all_orders:gbt:class_weight,"{""maxDepth"": 5}",0.07856256200631856,160.55,all_orders,class_weight
+all_orders:gbt:undersample,"{""maxDepth"": 3}",0.07526273941823902,100.49,all_orders,undersample
+all_orders:gbt:undersample,"{""maxDepth"": 5}",0.07997363349899754,151.85,all_orders,undersample
+transfer_only:logistic_regression:class_weight,"{""regParam"": 0.0}",0.08768511664033449,60.78,transfer_only,class_weight
+transfer_only:logistic_regression:class_weight,"{""regParam"": 0.01}",0.08706287728841983,27.8,transfer_only,class_weight
+transfer_only:logistic_regression:undersample,"{""regParam"": 0.0}",0.08750659876532879,38.04,transfer_only,undersample
+transfer_only:logistic_regression:undersample,"{""regParam"": 0.01}",0.08647857325425455,28.05,transfer_only,undersample
+transfer_only:random_forest:class_weight,"{""maxDepth"": 6}",0.07916850502701817,12.14,transfer_only,class_weight
+transfer_only:random_forest:class_weight,"{""maxDepth"": 10}",0.08326586896273468,27.26,transfer_only,class_weight
+transfer_only:random_forest:undersample,"{""maxDepth"": 6}",0.08116541596551337,12.27,transfer_only,undersample
+transfer_only:random_forest:undersample,"{""maxDepth"": 10}",0.07851502390416792,20.79,transfer_only,undersample
+transfer_only:gbt:class_weight,"{""maxDepth"": 3}",0.08960151652296275,89.56,transfer_only,class_weight
+transfer_only:gbt:class_weight,"{""maxDepth"": 5}",0.07818707659783734,171.32,transfer_only,class_weight
+transfer_only:gbt:undersample,"{""maxDepth"": 3}",0.08797774822060564,92.08,transfer_only,undersample
+transfer_only:gbt:undersample,"{""maxDepth"": 5}",0.0837449131327236,160.69,transfer_only,undersample

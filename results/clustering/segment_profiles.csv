@@ -1,0 +1,5 @@
+prediction,customers,share_of_customers,recency_days,frequency,monetary,avg_order_value,avg_items_per_order,avg_discount_rate,tenure_days,share_apparel,share_book_shop,share_discs_shop,share_fan_shop,share_fitness,share_footwear,share_golf,share_health_and_beauty,share_outdoors,share_pet_shop,share_technology
+0,12180,0.5898,326.815,4.698,2528.564,541.047,6.586,0.102,597.21,0.217,0.0,0.0,0.49,0.008,0.113,0.143,0.0,0.029,0.0,0.0
+1,4183,0.2025,51.852,1.0,110.653,110.625,1.001,0.102,0.03,0.0,0.097,0.484,0.129,0.086,0.0,0.0,0.087,0.0,0.118,0.0
+2,3784,0.1832,85.602,1.013,411.36,408.766,1.066,0.102,3.1,0.606,0.0,0.0,0.005,0.0,0.0,0.001,0.0,0.001,0.0,0.387
+3,505,0.0245,88.745,1.01,469.398,467.099,1.117,0.101,3.152,0.004,0.0,0.0,0.001,0.001,0.0,0.001,0.0,0.993,0.0,0.0

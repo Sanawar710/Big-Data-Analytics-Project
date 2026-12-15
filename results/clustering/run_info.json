@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-10T19:36:50",
+  "environment": {
+    "python": "3.13.14",
+    "spark": "4.1.4",
+    "scala": "2.13.17",
+    "java": "17.0.12",
+    "hadoop_client": "3.4.2",
+    "master": "local[*]",
+    "default_parallelism": "8",
+    "shuffle_partitions": "16"
+  },
+  "seed": 42,
+  "shared_config": "C:\\Users\\ORACLE\\Repositories\\Big-Data-Analytics-Project\\configs\\config.yaml",
+  "splits": {
+    "train_end": "2017-01-01",
+    "val_end": "2017-07-01",
+    "random_fractions": [
+      0.7,
+      0.15,
+      0.15
+    ]
+  },
+  "task_config": {
+    "pre_break_only": false,
+    "features": [
+      "log_recency_days",
+      "log_frequency",
+      "log_monetary",
+      "avg_order_value",
+      "avg_items_per_order",
+      "avg_discount_rate",
+      "tenure_days"
+    ],
+    "use_department_shares": true,
+    "algorithms": [
+      "kmeans",
+      "bisecting_kmeans",
+      "gaussian_mixture"
+    ],
+    "k_range": [
+      2,
+      10
+    ],
+    "max_iter": 50,
+    "final_k": null,
+    "selection_k_min": 3,
+    "pca_components": 2,
+    "plot_sample_size": 5000
+  },
+  "n_customers": 20652,
+  "feature_cols": [
+    "log_recency_days",
+    "log_frequency",
+    "log_monetary",
+    "avg_order_value",
+    "avg_items_per_order",
+    "avg_discount_rate",
+    "tenure_days",
+    "share_apparel",
+    "share_book_shop",
+    "share_discs_shop",
+    "share_fan_shop",
+    "share_fitness",
+    "share_footwear",
+    "share_golf",
+    "share_health_and_beauty",
+    "share_outdoors",
+    "share_pet_shop",
+    "share_technology"
+  ],
+  "final_k": 4,
+  "final_silhouette": 0.5201843234906586,
+  "final_wssse": 216660.43406328157,
+  "pca_explained_variance": [
+    0.3167,
+    0.0819
+  ],
+  "runtime_seconds": 1018.8
+}
