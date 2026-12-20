@@ -12,3 +12,8 @@ pyarrow>=15          # Arrow-accelerated toPandas
 numpy>=1.26
 matplotlib>=3.8
 pytest>=8
+
+# Final update (scripts/final_pipeline.py): deep-learning baselines and the slide deck.
+# The PyPI wheel of torch for Windows is the CPU build, which is what the experiments used (2.15.0+cpu).
+torch>=2.4
+python-pptx>=1.0

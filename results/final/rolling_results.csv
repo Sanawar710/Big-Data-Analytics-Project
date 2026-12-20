@@ -1,0 +1,2 @@
+model,display,family,feature_set,n_features,accuracy,precision,recall,f1,roc_auc,val_accuracy,val_precision,val_recall,val_f1,val_roc_auc,train_seconds,iterations,status
+logistic_regression,Logistic regression,PySpark MLlib,full_rolling,337,0.7029,0.8417,0.565,0.6761,0.7435,0.6997,0.836,0.5701,0.6779,0.7373,103.8068,iterations=91,ok

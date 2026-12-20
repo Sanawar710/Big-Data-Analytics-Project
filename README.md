@@ -9,6 +9,8 @@ customer segmentation / market basket, and demand forecasting. See
 
 Requirements: Python 3.13 (3.10+ should work), Java 17 on PATH, internet on the first LightGBM /
 IsolationForest run (Spark downloads the SynapseML jar and its dependencies into `~/.ivy2*`).
+The final-update pipeline also uses PyTorch (CPU build is enough) and python-pptx, both in
+`requirements.txt`.
 
 ```bash
 python -m venv .venv
@@ -43,3 +45,30 @@ Steps 3–8 need step 2. Useful options:
 - Every script accepts `--config` / `--task-config` to point at another YAML.
 
 Outputs: `results/<module>/` (CSV / JSON / `summary.md`) and `results/figures/*.png`.
+
+## Final update: nine baselines × three feature sets (late-delivery risk)
+
+`scripts/final_pipeline.py` is the final-update experiment. It needs only the raw CSV (step 2 is
+not required), Spark with SynapseML (as for step 3), and PyTorch + python-pptx from `requirements.txt`.
+
+| Command | What it does | Time (4-core laptop) |
+|---|---|---|
+| `.venv/Scripts/python scripts/final_pipeline.py` | full run: 4 PySpark + 5 PyTorch models on full / global-PCA / block-PCA features, then charts and slides | about 3 h |
+| `.venv/Scripts/python scripts/final_pipeline.py --report` | charts and slides only, from the saved results | seconds |
+| `.venv/Scripts/python scripts/final_pipeline.py --models gbt lstm` | re-run some models, merge their rows into the CSV | varies |
+| `... --deck C:/Users/<you>/Downloads/Project_Final_Update.pptx` | save the slides somewhere else (default `BDA_Final_Update.pptx` in the repo root) | |
+| `... --no-report` | train and save results only | |
+
+Outputs in `results/final/`: `final_results.csv` (test and validation metrics, one row per model and
+feature set), `run_info.json` (split sizes, PCA sizes, all settings, library versions),
+`pca_variance.csv`, and four charts. Logs (git-ignored): `logs/final_pipeline.log` (full run),
+`logs/final_pipeline_spark_rerun.log` (idle-machine re-run of the four Spark models; gives the
+reported Spark times) and `logs/final_pipeline_deep_rerun.log` (the five networks re-trained with the
+learning-rate schedule and overfitting stop; gives the reported network rows).
+Method, settings and results are documented in [docs/FINAL_UPDATE.md](docs/FINAL_UPDATE.md).
+
+Headline (test set, full features): LightGBM on Spark ranks first, ROC-AUC 0.7710, against 0.7248
+for the shipping-mode rule. Global PCA lowered all nine models. Block PCA, the adaptation, kept 8 of 9
+within 0.006 with 18% fewer features; the exception is the LSTM. The networks use a
+`ReduceLROnPlateau` schedule and stop early once the validation loss stops improving (overfitting);
+adding these changed their scores by less than 0.003 ROC-AUC (FINAL_UPDATE.md section 7.5).

@@ -182,6 +182,21 @@ docs/ARCHITECTURE.md      Full architecture (no model metrics yet).
 - Forecasting/basket restricted to pre-break data; segmentation uses all data (descriptive).
 - Benchmark replication via crossJoin(broadcast(range(N))) instead of N unions.
 - LightGBM native-on-sample fallback NOT written yet (only if SynapseML truly fails in the first run).
+- FINAL UPDATE (2026-12-19): one random order-grouped split 72/8/20 (seed 42) for all nine baselines, so they are
+  comparable; validation only for early stopping; LR/RF/GBT reuse mid-term grid winners; test scored once.
+- BDA algorithm = PCA (LSH/PageRank/community detection need similarity search or a graph). Adaptation = block
+  PCA: PCA(95%) only on the one-hot columns of the redundant hierarchies (market, region, country, customer state,
+  department, category), other 29 columns untouched. Same 95% rule; nothing tuned on test.
+- Deep models: row cut into tokens of 16 values -> Linear(16->64)+position; LSTM, CNN, encoder-only (CLS),
+  decoder-only (causal, PRED last), encoder-decoder. Applied to late-delivery only (forecasting keeps its models).
+- Networks (added after the first full run, at the user's request): ReduceLROnPlateau (factor 0.5, torch
+  patience 1 = halve after 2 epochs without val-loss gain of 1e-4, floor 1e-5) + class EarlyStopping (stop after
+  4 epochs without gain, restore best epoch). Standard values, not tuned. All 15 network runs re-done with them.
+- LSTM/block-PCA failure (AUC 0.6995) reported as is; not re-run with other settings (would select on the test
+  set). The schedule re-run reproduced it exactly (train loss stuck ~0.598: stuck, not overfitting).
+- Spark times in the results are from an idle-machine re-run (metrics identical to the full run); network rows
+  and times from logs/final_pipeline_deep_rerun.log (schedule re-run). Old network rows backed up only in the
+  session scratchpad; the before/after table is in FINAL_UPDATE.md 7.5.
 
 =====================================================================
 6. COMMANDS (repo root; Windows paths)
@@ -195,22 +210,34 @@ Segmentation: .venv/Scripts/python scripts/run_segmentation.py
 Basket:       .venv/Scripts/python scripts/run_basket.py
 Forecasting:  .venv/Scripts/python scripts/run_forecasting.py
 Benchmark:    .venv/Scripts/python scripts/run_benchmark.py
+Final update: .venv/Scripts/python scripts/final_pipeline.py [--models ...] [--no-report]   (full run ~3 h)
+Final deck:   .venv/Scripts/python scripts/final_pipeline.py --report --deck C:/Users/ORACLE/Downloads/Project_Final_Update.pptx
+              (also run plain --report to refresh BDA_Final_Update.pptx in the repo root)
 
 =====================================================================
-7. MODULE STATUS
+7. MODULE STATUS (2026-12-19)
 =====================================================================
-profiling                         done, executed
-common, ingestion/clean, features, models/*, evaluation, benchmarks, scripts, tests
-                                  written, py_compile OK, YAML OK, NOT EXECUTED (unit tests not run either)
-models/deep                       placeholder README only (by design)
-docs/DATA_PROFILE.md              done
-docs/ARCHITECTURE.md              done (results section to be filled after runs)
+All mid-term modules executed (baselines time split, fraud, segmentation, basket, forecasting, benchmark), except
+the fraud IsolationForest row (never produced a result). Mid-term LightGBM on the time split exists only in
+logs/baselines_docker.log (acc 0.7212, f1 0.7087, roc_auc 0.7758).
+Final update DONE: scripts/final_pipeline.py (9 baselines x full / global PCA / block PCA, val metrics, charts,
+18-slide deck), tests/test_final_metrics.py, docs/FINAL_UPDATE.md (method + results), README, ARCHITECTURE,
+src/models/deep/README.md, requirements (torch, python-pptx). LR schedule + EarlyStopping class added and the
+five networks re-trained (2026-12-19 19:41).
+Deck: C:/Users/ORACLE/Downloads/Project_Final_Update.pptx (+ repo-root BDA_Final_Update.pptx, same content);
+opened and exported by PowerPoint, validate.py passed, all 18 slides visually checked.
 
 =====================================================================
-8. RESULTS SO FAR
+8. RESULTS (final update; test set 36,349 rows; details docs/FINAL_UPDATE.md section 7)
 =====================================================================
-No models trained yet. Reference numbers from profiling: majority-class accuracy 0.5483; shipping-mode majority
-rule accuracy 0.6953 (full data).
+Full features ROC-AUC: LightGBM 0.7710 (best, 11.7 s), decoder-only 0.7701, GBT 0.7695, LSTM 0.7668,
+enc-dec 0.7659, enc-only 0.7659, CNN 0.7651, RF 0.7449, LR 0.7433. Shipping-mode rule 0.7248, majority 0.5.
+Networks average 649 s on full features (56x LightGBM).
+PCA: 331 -> k=253 (global), block 302 -> 241 + 29 = 270. Global PCA lowered all 9 (-0.008..-0.026, mean -0.017).
+Block PCA within 0.006 for 8 of 9 (median -0.004); LSTM -0.067 (failed run, val AUC 0.6945).
+LR schedule effect (15 network runs): mean val AUC +0.0005, test AUC -0.0005, all within +-0.003; 6 runs identical.
+Determinism: 12 Spark runs identical in two runs; the 6 unchanged network runs identical too.
+Mid-term (time split, different test rows): RF 0.7826 best; final: RF third. Gain over rule 0.048 vs 0.046.
 
 =====================================================================
 9. PROBLEMS ENCOUNTERED AND FIXES
@@ -223,16 +250,18 @@ rule accuracy 0.6953 (full data).
 - Parquet write fails on Windows without winutils -> HADOOP_HOME wiring in spark_session.py + friendly error in io.py;
   binaries to be installed by the team.
 - Code review before hand-off: maxBins from time-split train could be too small for the random split -> use full frame.
+- SynapseML has only Spark 4.0/4.1 builds -> PySpark pinned to 4.1.4.
+- Spark GBT default validationTol 0.01 stopped after 1 tree -> 1e-4.
+- final_pipeline PCA CSV crash (block curve shorter than global) -> assign as pd.Series (NaN padded).
+- No LibreOffice/pdftoppm on this machine -> slides rendered through PowerPoint COM for visual QA.
+- Partial --models run overwrote run_info.json -> partial runs now append to 'reruns'.
+- Docs said ReduceLROnPlateau(patience=1) halves after 1 bad epoch; torch reduces when bad epochs EXCEED patience,
+  i.e. after 2 -> wording fixed (code, deck, docs) and a test pins the epoch of the first cut.
 
 =====================================================================
 10. NEXT STEPS (prioritised)
 =====================================================================
-1. Team: install winutils.exe + hadoop.dll (Hadoop 3.4.x) into C:\hadoop\bin; pip install -r requirements.txt.
-2. Run pytest; then run_ingestion.py; report ingestion_report.json and any error text.
-3. Run run_baselines.py (first with --models logistic_regression random_forest gbt --skip-random-split if a fast
-   check is wanted, then the full run incl. lightgbm). Report metrics table and errors.
-4. If SynapseML LightGBM fails: collect the full stack trace; try lightgbm_extra_params
-   {dataTransferMode: bulk, useBarrierExecutionMode: false}; if still failing, implement the flagged fallback
-   (native lightgbm on a collected sample).
-5. Run fraud, segmentation, basket, forecasting, benchmark; fill results into docs (ARCHITECTURE results section,
-   written comparison of baselines) and update this file.
+1. User reviews and commits (no git writes by Claude). Presentation 21-24 Dec 2026, Teams upload by 24 Dec.
+2. Optional future work (in the deck): all nine on the time split; cost-aware threshold; tune networks on a GPU
+   with several seeds (would settle the LSTM/block-PCA failure); multi-node cluster run.
+3. Fraud IsolationForest still has no result.

@@ -1,9 +1,10 @@
 # Architecture
 
-> **Status (2026-12-08):** code for every module is written. Only profiling has been executed
-> (results in [DATA_PROFILE.md](DATA_PROFILE.md)). Ingestion, models and the benchmark have **not
-> been run yet**, so this document contains no model metrics. Results will be added after the first
-> runs. Static checks done: every file compiles, every YAML parses, no unused imports.
+> **Status (2026-12-19):** every module has been executed; results are in `results/<module>/`
+> (exception: the optional IsolationForest scorer of the fraud module left no result row).
+> The final update (nine baselines × three feature sets, PCA and its adaptation) is
+> `scripts/final_pipeline.py`, documented in [FINAL_UPDATE.md](FINAL_UPDATE.md). The sections
+> below describe the mid-term design and are unchanged.
 
 ## 1. Goal
 
@@ -12,8 +13,8 @@
 Three further subproblems give each of the 4 team members a distinct, independently runnable module (§8).
 
 Research arc: Problem → Literature → Baselines → Method → Experiments → Results. The mid-semester milestone
-covers the PySpark baselines (LR, RF, GBT, LightGBM). Deep-learning baselines (LSTM, CNN, transformers) live
-outside this code base; `src/models/deep/` reserves their place.
+covers the PySpark baselines (LR, RF, GBT, LightGBM). The final update adds the deep-learning baselines (LSTM,
+CNN, three transformer variants) and PCA in `scripts/final_pipeline.py` (see FINAL_UPDATE.md).
 
 ## 2. Data flow
 
@@ -56,7 +57,7 @@ src/models/anomaly/         unsupervised.py · train.py
 src/models/clustering/      train.py
 src/models/association/     train.py
 src/models/forecasting/     train.py
-src/models/deep/            README.md placeholder (LSTM / CNN / transformers, not implemented here)
+src/models/deep/            README.md: where the deep baselines live (scripts/final_pipeline.py) and their settings
 src/evaluation/          metrics.py · reporting.py · plots.py
 src/benchmarks/          scalability.py
 scripts/                 run_profile · run_ingestion · run_baselines · run_fraud · run_segmentation
@@ -185,8 +186,9 @@ flagged as a deviation. That code is not written yet; it waits for the first run
 
 ### 7.3 Deep-learning baselines
 
-See `src/models/deep/README.md`. Encoder-only transformer / MLP on the late-delivery features; LSTM / 1-D CNN /
-encoder-decoder on the weekly demand series. Same splits, guard and metrics.
+Implemented for the final update on the late-delivery task (all five on the same rows as the PySpark models):
+see `src/models/deep/README.md` and FINAL_UPDATE.md. Scope decision: they were applied to the primary task
+only; the forecasting module keeps its mid-term models.
 
 ## 8. Team split
 
