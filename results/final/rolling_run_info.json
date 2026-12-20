@@ -147,8 +147,16 @@
     "min_lr": 1e-05
   },
   "models_run": [
-    "logistic_regression"
+    "logistic_regression",
+    "random_forest",
+    "gbt",
+    "lightgbm",
+    "lstm",
+    "cnn",
+    "encoder_only",
+    "decoder_only",
+    "encoder_decoder"
   ],
-  "total_seconds": 310.1,
-  "finished": "2026-12-20 15:34:18"
+  "total_seconds": 3784.1,
+  "finished": "2026-12-20 16:37:37"
 }

@@ -258,6 +258,13 @@ Mid-term (time split, different test rows): RF 0.7826 best; final: RF third. Gai
 - Docs said ReduceLROnPlateau(patience=1) halves after 1 bad epoch; torch reduces when bad epochs EXCEED patience,
   i.e. after 2 -> wording fixed (code, deck, docs) and a test pins the epoch of the first cut.
 
+- Rolling-window extra run (2026-12-20): final_pipeline.py --rolling adds 6 order-volume counts (1/7 days; all, same
+  mode, same market; src/features/base.py add_order_volume_features, rangeBetween(-days*86400,-1), UTC seconds via
+  cast to timestamp_ltz because order_ts is TIMESTAMP_NTZ). Outputs rolling_results.csv / rolling_run_info.json /
+  fig_rolling_window.png; main results untouched. ROC-AUC change -0.014 (LSTM) .. +0.003: no gain (even order rate).
+- RF mid-term vs final: encoding (24 indexed -> 331 one-hot). Diagnostic RF with indexed encoding on the final split:
+  0.7657 vs 0.7449 (FINAL_UPDATE.md 7.7; not saved in results/).
+
 =====================================================================
 10. NEXT STEPS (prioritised)
 =====================================================================

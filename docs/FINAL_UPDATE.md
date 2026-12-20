@@ -269,6 +269,48 @@ architectures; the Spark rows are untouched). Before/after, judged on the **vali
   block PCA) stopped 2 epochs earlier: the rate cut changed their path and the later improvement of
   the old run did not occur.
 
+### 7.6 Rolling-window features (extra run, `--rolling`)
+
+Six rolling-window order-volume features, computed by `add_order_volume_features` in
+`src/features/base.py`: for every order, the number of orders placed in the 1 and 7 days before
+it, overall, with the same shipping mode and in the same market. The Spark window is
+`rangeBetween(-days*86400, -1)` over the order time (UTC seconds), so it ends one second before the
+order and never counts it; only order times are used, never labels. The six columns are
+standardised on training rows and appended to the full vector (331 + 6 = 337). Same rows, split and
+preprocessing as the main run (checked: `same_split_as_main_run` in `rolling_run_info.json`).
+Unit test: `tests/test_rolling_features.py` (hand-counted).
+
+| Model | Full (331) | + Rolling (337) | Change |
+|---|---|---|---|
+| Logistic regression | 0.7433 | 0.7435 | +0.0002 |
+| Random forest | 0.7449 | 0.7429 | −0.0020 |
+| GBT | 0.7695 | 0.7688 | −0.0007 |
+| LightGBM | 0.7710 | 0.7678 | −0.0032 |
+| LSTM | 0.7668 | 0.7526 | −0.0142 |
+| CNN | 0.7651 | 0.7658 | +0.0007 |
+| Encoder-only | 0.7659 | 0.7689 | +0.0030 |
+| Decoder-only | 0.7701 | 0.7697 | −0.0004 |
+| Encoder-decoder | 0.7659 | 0.7681 | +0.0022 |
+
+- **No real gain.** Eight of nine models move by at most 0.003; four go up, five down. The LSTM drop
+  (−0.014) is an early-stopped run (best epoch 5, validation ROC-AUC 0.749), the same fragility as
+  on block PCA.
+- **Why:** orders arrive at an even rate (training rows: about 57 orders a day, standard deviation
+  4), so the overall and same-market counts are unrelated to lateness (|r| ≤ 0.005). The same-mode
+  counts correlate at −0.38, but only because they encode the shipping mode, which is already a
+  feature. The main results therefore keep the 24 original features.
+
+### 7.7 Why random forest dropped from the mid-term (diagnostic)
+
+At mid-term random forest was the best PySpark model (time split 0.7826; random split 0.7629). In
+the final run it scores 0.7449, while GBT and logistic regression did not drop. The difference is
+the encoding: mid-term trees got 24 columns with indexed categoricals; the final pipeline gives all
+nine models one 331-column one-hot vector, and random forest samples only about √p columns per
+split. A one-off diagnostic (not saved in `results/`) trained the same random forest (150 trees,
+depth 10, seed 42) on the final 72/8/20 split with the mid-term encoding (24 indexed columns,
+maxBins 163): **test ROC-AUC 0.7657** (accuracy 0.7146, F1 0.6891) against 0.7449 with one-hot.
+Its top features were shipping_mode_idx (0.446) and scheduled_shipping_days (0.341).
+
 ## 8. Reproduce
 
 ```bash

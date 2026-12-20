@@ -1,2 +1,10 @@
 model,display,family,feature_set,n_features,accuracy,precision,recall,f1,roc_auc,val_accuracy,val_precision,val_recall,val_f1,val_roc_auc,train_seconds,iterations,status
-logistic_regression,Logistic regression,PySpark MLlib,full_rolling,337,0.7029,0.8417,0.565,0.6761,0.7435,0.6997,0.836,0.5701,0.6779,0.7373,103.8068,iterations=91,ok
+logistic_regression,Logistic regression,PySpark MLlib,full_rolling,337,0.7029,0.8417,0.565,0.6761,0.7435,0.6997,0.836,0.5701,0.6779,0.7373,81.8826,iterations=91,ok
+random_forest,Random forest,PySpark MLlib,full_rolling,337,0.7142,0.8558,0.5764,0.6888,0.7429,0.7118,0.8524,0.5807,0.6908,0.7342,87.119,trees=150,ok
+gbt,Gradient boosting (GBT),PySpark MLlib,full_rolling,337,0.7134,0.854,0.5765,0.6883,0.7688,0.712,0.8511,0.5825,0.6917,0.7615,48.8421,trees=14 (early stopping),ok
+lightgbm,LightGBM,PySpark + SynapseML,full_rolling,337,0.7139,0.855,0.5766,0.6887,0.7678,0.7117,0.8516,0.5813,0.6909,0.7592,16.8543,best_iteration=84 (early stopping),ok
+lstm,LSTM,PyTorch,full_rolling,337,0.7134,0.8539,0.5764,0.6882,0.7526,0.7114,0.8509,0.5812,0.6906,0.7492,115.1565,"epochs=9 (best 5, early stop), lr_end=5.0e-04, params=35841",ok
+cnn,CNN,PyTorch,full_rolling,337,0.7136,0.8534,0.5774,0.6888,0.7658,0.7081,0.8462,0.5787,0.6873,0.7586,137.8638,"epochs=13 (best 9, early stop), lr_end=5.0e-04, params=27329",ok
+encoder_only,Encoder-only transformer,PyTorch,full_rolling,337,0.7135,0.8526,0.5779,0.6889,0.7689,0.7107,0.8481,0.5825,0.6907,0.7626,1093.2199,"epochs=12 (best 8, early stop), lr_end=2.5e-04, params=69697",ok
+decoder_only,Decoder-only transformer,PyTorch,full_rolling,337,0.7133,0.8553,0.5749,0.6876,0.7697,0.7115,0.8518,0.5807,0.6906,0.7628,1097.6311,"epochs=12 (best 8, early stop), lr_end=2.5e-04, params=69697",ok
+encoder_decoder,Encoder-decoder transformer,PyTorch,full_rolling,337,0.7132,0.8543,0.5757,0.6878,0.7681,0.7117,0.8512,0.5817,0.6911,0.7599,868.0372,"epochs=9 (best 5, early stop), lr_end=2.5e-04, params=120193",ok
